@@ -1,0 +1,6 @@
+{
+  "name": "RandKit",
+  "description": "Cryptographically fair random list generators, team splitters, number & dice tools, and decision utilities engineered for Google SEO and Generative Engine Optimization (GEO).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
