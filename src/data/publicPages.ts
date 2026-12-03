@@ -55,7 +55,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
     h1: 'Fair random draws you can replay',
     lead: 'Browser tools for lists, teams, dice, decisions, and passwords, with a seed you can share.',
     summary:
-      'RandomKit runs shuffles, team splits, dice, decisions, and passwords in your browser. A fresh draw reads randomness from Web Crypto. A link with ?seed= repeats that draw when the inputs are the same. The list or password you type is not uploaded.',
+      'RandomKit runs shuffles, giveaway draws, team splits, dice, decisions, and passwords in your browser. A fresh draw reads randomness from Web Crypto. A link with ?seed= repeats that draw when the inputs are the same. The giveaway draw can lock a digest of the list before the seed is chosen. The list or password you type is not uploaded.',
     stepsTitle: 'How a draw works',
     steps: [
       'Pick a tool and enter the list or settings you actually want to use.',
@@ -77,7 +77,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
       {
         question: 'Which pages are the public tools?',
         answer:
-          'The homepage links the list randomizer, team generator, pair generator, Secret Santa, draft order, password generator, dice roller, random numbers, and decision maker, plus a methods page that documents the algorithms.',
+          'The homepage links the verifiable giveaway draw, list randomizer, team generator, pair generator, Secret Santa, draft order, password generator, dice roller, random numbers, and decision maker, plus a methods page that documents the algorithms.',
       },
     ],
     related: [methodsLink, aboutLink, privacyLink],
@@ -115,14 +115,68 @@ export const PUBLIC_PAGES: PublicPage[] = [
       {
         question: 'Can I replay a giveaway?',
         answer:
-          'Yes, if you keep the input lines and the seed. Replay shows the order that seed produces. It does not prove you chose the seed before you looked, unless you published both first.',
+          'Use the verifiable giveaway draw. That page locks a digest before the draw, then a proof link replays the winners from the seed and the same list. A seed on this shuffler only repeats an order. It does not lock the list first, and it does not prove you chose the seed before you looked.',
       },
     ],
     related: [
+      tool('/generators/giveaway-draw', 'Verifiable giveaway draw'),
       tool('/generators/team-generator', 'Team generator'),
       tool('/generators/pair-generator', 'Pair generator'),
       tool('/generators/secret-santa', 'Secret Santa'),
       methodsLink,
+    ],
+    kind: 'tool',
+    indexable: true,
+    ogType: 'website',
+  },
+  {
+    path: '/generators/giveaway-draw',
+    title: 'Verifiable giveaway draw — lock a list, pick winners, share a proof | RandomKit',
+    description:
+      'Paste or upload a list, lock a digest, then draw winners and runners-up. Replay the result with the seed and the same list. RandomKit does not upload your entries.',
+    h1: 'Verifiable giveaway draw',
+    lead:
+      'Paste or upload a list, lock a digest, then draw winners and runners-up. Replay the result with the seed and the same list. RandomKit does not upload your entries.',
+    summary:
+      'Paste one name per line, or a UTF-8 CSV with an optional name or name and weight header. Locking freezes a canonical list and shows its SHA-256 digest. Drawing then takes a fresh seed from Web Crypto and shuffles tickets with Fisher-Yates. A proof link carries the digest, the settings, the seed, and the drawn names. It does not carry the full list. Replay checks that this seed and this locked list produce these results. It does not prove the digest was published first.',
+    stepsTitle: 'Steps',
+    steps: [
+      'Paste one entry per line, or upload a UTF-8 text or CSV file. The file is read in the browser and is not uploaded.',
+      'Choose how many winners and runners-up you need. Turn duplicate removal on or off, and turn weighted tickets on only if a positive integer weight should buy extra tickets.',
+      'Lock the list. The page shows the SHA-256 digest and freezes the entries and settings. Draw stays off until that lock exists.',
+      'Draw. The page reads a fresh seed from Web Crypto, then uses FNV-1a, Mulberry32, and Fisher-Yates. Copy the result, download a proof file, or copy a proof link.',
+      'To replay, open the proof link or paste the proof file and supply the same list. The page checks the digest, then the seed, then the names.',
+    ],
+    limitsTitle: 'Limits',
+    limits: [
+      'More than 10000 valid entries is rejected. Above 2000 entries the page warns that the draw can be slow. The expanded ticket pool is capped at 100000 tickets.',
+      'Blank lines are dropped. Duplicate removal is case-insensitive and keeps the first spelling. If weights are on, duplicate keys add their weights. If it is off, repeated rows are extra tickets, and a name can still be drawn only once.',
+      'The default proof link and proof file omit the full list. The file includes the canonical list only if you opt in, and that file stays on your device.',
+      'The clock on the result is local device time. It is not a trusted or notarized timestamp.',
+      'Mulberry32 here has a 32-bit state, so there are 4294967296 possible streams, and a short seed can be brute-forced. Replay proves that this seed and this locked list produce these results. If the organizer did not publish the digest before the draw, a seed cannot be proven un-tried. The page does not make cheating impossible.',
+      'Organizers must follow the rules that apply where the giveaway runs. This page does not give legal advice and does not claim the draw meets any lottery law.',
+    ],
+    faqs: [
+      {
+        question: 'What does a matching replay prove?',
+        answer:
+          'It proves that this seed and this locked list produce these winners and runners-up. It does not prove that the digest was published before the draw, and it does not make cheating impossible. Mulberry32 can be brute-forced because the seed is reduced to a 32-bit state.',
+      },
+      {
+        question: 'Why is the full list missing from the proof link?',
+        answer:
+          'The tools do not write your list into the URL. The link carries the algorithm version, the digest, the settings, the seed, and the drawn names. Someone who replays it must still have the same list. A downloaded proof file leaves the list out unless you opt in, and the file is not uploaded.',
+      },
+      {
+        question: 'Can I change the list after locking it?',
+        answer:
+          'No. Draw uses the frozen list. Unlock clears the winners and voids that proof. Lock again after any edit. If the list or the settings changed, the digest changes too.',
+      },
+    ],
+    related: [
+      tool('/generators/list-randomizer', 'List randomizer'),
+      methodsLink,
+      tool('/', 'All tools'),
     ],
     kind: 'tool',
     indexable: true,
@@ -440,7 +494,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
     h1: 'How the draws work',
     lead: 'The algorithms on this page are the ones the tools run.',
     summary:
-      'RandomKit uses Web Crypto for fresh draws and a documented deterministic generator when a seed is present. This page states those algorithms, including what a shared seed can and cannot prove. It is the reference for the public tools, not a ranking of other websites.',
+      'RandomKit uses Web Crypto for fresh draws and a documented deterministic generator when a seed is present. A giveaway draw adds a SHA-256 lock of the list before that seed is chosen. This page states those algorithms, including what a shared seed can and cannot prove. It is the reference for the public tools, not a ranking of other websites.',
     stepsTitle: 'Algorithms in use',
     steps: [
       'Fresh integers use rejection sampling on crypto.getRandomValues. Values at or above the largest multiple of the span are discarded. The remainder is the offset from the minimum.',
@@ -448,6 +502,9 @@ export const PUBLIC_PAGES: PublicPage[] = [
       'A seed is hashed with FNV-1a (offset basis 2166136261, prime 16777619) and expanded with Mulberry32. The same seed and the same inputs produce the same output. That path is for replay, not a fresh cryptographic draw.',
       'Teams shuffle first, then deal round-robin. Secret Santa shuffles, then assigns each person to the next person in one cycle. Pairs take the shuffled list two at a time.',
       'Password characters call the same rejection-sampled integer function, then the characters are shuffled so required types are not left at the front.',
+      'Giveaway lock hashes one canonical UTF-8 JSON document with SHA-256, as specified in FIPS 180-4, and shows the lowercase hex digest. The document has no extra whitespace. Its keys, in order, are version, algorithm, dedupe, weighted, winnerCount, runnerUpCount, and entries. version is giveaway-draw-v1. algorithm is fnv1a-mulberry32-fisher-yates. dedupe and weighted are booleans. Counts are integers. entries is an array of objects with keys name, then weight. name is the trimmed spelling. weight is a positive integer, or 1 when weighted tickets are off. Blank lines are dropped before that array is built. String escaping follows JSON.stringify. The in-place shuffle is the Fisher-Yates method described by Durstenfeld in Communications of the ACM, 1964.',
+      'Giveaway weights are ticket counts. The draw expands each entry into that many identical tickets, shuffles the pool with Fisher-Yates, and keeps the first time each exact name appears. A name is drawn at most once. Winners are the first winnerCount names. Runners-up are the next runnerUpCount names. The lists do not overlap. If dedupe is on, names merge case-insensitively, the first spelling is kept, and weights add when weighted tickets are on. If dedupe is off, repeated rows stay in the array as extra tickets.',
+      'A giveaway proof link uses the giveaway path plus a query. It includes the algorithm version, the digest, dedupe, weighted, the counts, the seed, and the drawn names. It does not include the entry list. The same fields are in the proof file, which adds the canonical list only when you opt in. Replay compares the digest first, then runs the seed. A changed name, weight, dedupe flag, or count is a digest mismatch. Drawn names that do not match the seed are a seed versus result mismatch. Form settings that differ from the proof are a settings mismatch.',
     ],
     limitsTitle: 'Check a result',
     limits: [
@@ -455,6 +512,8 @@ export const PUBLIC_PAGES: PublicPage[] = [
       'To bind a draw in advance, publish the participant list and the seed before anyone opens the result. A seed chosen after looking can be one of many trials.',
       `Built-in passphrase words are an original list of ${PASSPHRASE_WORD_COUNT} English words written for this site. The public list tools do not embed a name directory. They use the lines you paste.`,
       'CSV and JSON exports are built in the browser from the result already on the page.',
+      'Mulberry32, published by Tommy Ettinger, is seeded here from a 32-bit FNV-1a hash of the seed string. There are 4294967296 possible streams, and a short seed can be brute-forced. Replay proves that this seed and this locked list produce these results. If the organizer did not publish the digest before the draw, a seed cannot be proven un-tried. The tools do not notarize a result and do not make cheating impossible.',
+      'Verified against the implementation on 2026-12-03.',
     ],
     faqs: [
       {
@@ -469,6 +528,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
       },
     ],
     related: [
+      tool('/generators/giveaway-draw', 'Verifiable giveaway draw'),
       tool('/generators/list-randomizer', 'List randomizer'),
       tool('/generators/password-generator', 'Password generator'),
       tool('/generators/random-numbers', 'Random numbers'),
@@ -491,7 +551,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
     steps: [
       'The methods page describes the algorithms the code runs, including the difference between a fresh Web Crypto draw and a seeded replay.',
       'Public pages do not invent review scores, traffic numbers, or list sizes. The passphrase word count is the length of the list in the source.',
-      'The public index is the homepage, nine tools, the methods page, this page, and the privacy page.',
+      'The public index is the homepage, ten tools, the methods page, this page, and the privacy page.',
       'Do not treat a guessed name or email address as the operator. None has been published.',
     ],
     limitsTitle: 'Scope',
@@ -523,9 +583,10 @@ export const PUBLIC_PAGES: PublicPage[] = [
       'RandomKit does not ask you to create an account, and the application code does not write your lists or passwords to a database or to browser storage. The tools calculate results in the page. This policy describes that behavior. It is not a promise about every log a hosting network might keep on its own.',
     stepsTitle: 'What the application does',
     steps: [
-      'Shuffles, team splits, pairs, Secret Santa, draft order, dice, numbers, decisions, and passwords run in the page. Results stay in memory until you copy them, export them, or leave.',
+      'Shuffles, team splits, pairs, Secret Santa, draft order, giveaway draws, dice, numbers, decisions, and passwords run in the page. Results stay in memory until you copy them, export them, or leave.',
       'The application does not set its own cookies and does not use localStorage or sessionStorage.',
       'A seed URL contains the seed code, not your list. Replaying a result requires the same list on the device that opens the link.',
+      'Giveaway lists are still not uploaded. A proof link includes the digest, the settings, the seed, and the drawn names, and it omits the full list by default. A proof file downloaded in the browser does the same unless you opt in, and that file is not uploaded.',
       'The pages load typefaces from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Your browser contacts Google to fetch those files.',
     ],
     limitsTitle: 'What a page request still includes',
@@ -614,8 +675,24 @@ export type ClassifiedRoute =
   | { type: 'unlisted'; slug: string }
   | { type: 'not-found' };
 
+export function isGiveawayProofDocument(input: string): boolean {
+  const withoutHash = input.split('#')[0] ?? '';
+  const queryIndex = withoutHash.indexOf('?');
+  const pathname = queryIndex === -1 ? withoutHash : withoutHash.slice(0, queryIndex);
+  const search = queryIndex === -1 ? '' : withoutHash.slice(queryIndex + 1);
+  const path = normalizePath(pathname);
+  if (path === '/generators/giveaway-draw/proof') return true;
+  if (path !== '/generators/giveaway-draw' || search === '') return false;
+  const params = new URLSearchParams(search);
+  return params.get('proof') === '1' || params.has('digest');
+}
+
 export function classifyPath(input: string): ClassifiedRoute {
   const path = normalizePath(input);
+  if (path === '/generators/giveaway-draw/proof') {
+    const giveaway = PAGE_BY_PATH.get('/generators/giveaway-draw');
+    if (giveaway) return { type: 'public', page: giveaway };
+  }
   const page = PAGE_BY_PATH.get(path);
   if (page) return { type: 'public', page };
   const match = path.match(/^\/generators\/([a-z0-9-]+)$/);

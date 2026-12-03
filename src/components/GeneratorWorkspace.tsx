@@ -7,14 +7,16 @@ import { DevMockDataTools } from './tools/DevMockDataTools';
 import { ListAndTeamTools } from './tools/ListAndTeamTools';
 import { NumberAndGameTools } from './tools/NumberAndGameTools';
 import { DataAndSecurityTools } from './tools/DataAndSecurityTools';
+import { GiveawayDrawTool } from './tools/GiveawayDrawTool';
 
 interface GeneratorWorkspaceProps {
   slug: string;
   page?: PublicPage;
+  search?: string;
   onNavigate: (path: string) => void;
 }
 
-export function GeneratorWorkspace({ slug, page, onNavigate }: GeneratorWorkspaceProps) {
+export function GeneratorWorkspace({ slug, page, search = '', onNavigate }: GeneratorWorkspaceProps) {
   const meta: GeneratorMeta | undefined = GENERATOR_MAP[slug];
 
   if (!meta) {
@@ -67,6 +69,8 @@ export function GeneratorWorkspace({ slug, page, onNavigate }: GeneratorWorkspac
           <DatasetGenerator slug={meta.slug} onNavigate={onNavigate} />
         ) : meta.kind === 'devdata' ? (
           <DevMockDataTools slug={meta.slug} />
+        ) : meta.kind === 'giveaway' ? (
+          <GiveawayDrawTool search={search} onNavigate={onNavigate} />
         ) : meta.kind === 'list' ? (
           <ListAndTeamTools slug={meta.slug} />
         ) : meta.kind === 'number-game' ? (

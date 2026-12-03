@@ -83,7 +83,7 @@ async function createServer() {
 
       const rendered = renderHtmlDocument(template, req.originalUrl, origin);
       if (!rendered.indexable) {
-        res.set('X-Robots-Tag', 'noindex, follow');
+        res.set('X-Robots-Tag', rendered.robots);
       }
       res
         .status(rendered.status)

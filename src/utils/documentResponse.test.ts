@@ -88,7 +88,11 @@ test('sitemap lists only the approved public URLs', () => {
   assert.equal(sitemap.includes('/seo-geo'), false);
   assert.equal(sitemap.includes('boggle'), false);
   assert.equal(sitemap.includes('randomkit.pro'), false);
-  assert.equal(locs.length, 13);
+  assert.equal(locs.length, 14);
+  assert.ok(locs.includes(`${origin}/generators/giveaway-draw`));
+  assert.equal(sitemap.includes('/generators/giveaway-draw/proof'), false);
+  assert.equal(sitemap.includes('proof=1'), false);
+  assert.equal(sitemap.includes('/terms'), false);
 });
 
 test('robots and llms.txt match the public pages', () => {
@@ -165,6 +169,56 @@ test('unknown routes are 404 and do not canonicalize to the homepage', () => {
   }
 });
 
+test('the giveaway page is indexable and proof documents are not', () => {
+  const page = renderHtmlDocument(template, '/generators/giveaway-draw', origin);
+  const model = getDocumentModel('/generators/giveaway-draw', origin);
+  assert.equal(page.status, 200);
+  assert.equal(model.indexable, true);
+  assert.equal(model.robots, 'index, follow');
+  assert.equal(model.canonicalUrl, `${origin}/generators/giveaway-draw`);
+  assert.match(page.html, /<h1>Verifiable giveaway draw<\/h1>/);
+  assert.match(page.html, /can be brute-forced/);
+  assert.equal(/wheel of names/i.test(page.html), false);
+  assert.equal(/cloudflareinsights|googletagmanager|google-analytics|gtag\(/i.test(page.html), false);
+  assert.match(page.html, /href="\/generators\/list-randomizer"/);
+  assert.match(page.html, /href="\/methods"/);
+
+  const home = renderHtmlDocument(template, '/', origin);
+  assert.match(home.html, /href="\/generators\/giveaway-draw"/);
+
+  const list = renderHtmlDocument(template, '/generators/list-randomizer', origin);
+  assert.match(list.html, /Can I replay a giveaway/);
+  assert.match(list.html, /href="\/generators\/giveaway-draw"/);
+
+  const methods = renderHtmlDocument(template, '/methods', origin);
+  assert.match(methods.html, /giveaway-draw-v1/);
+  assert.match(methods.html, /can be brute-forced/);
+  assert.match(methods.html, /Verified against the implementation on 2026-12-03/);
+  assert.match(methods.html, /href="\/generators\/giveaway-draw"/);
+  assert.equal(/wheel of names/i.test(methods.html), false);
+
+  const privacy = renderHtmlDocument(template, '/privacy', origin);
+  assert.match(privacy.html, /still not uploaded/);
+  assert.match(privacy.html, /omits the full list by default/);
+
+  for (const proofPath of [
+    '/generators/giveaway-draw/proof',
+    '/generators/giveaway-draw?proof=1&digest=abc&v=giveaway-draw-v1',
+  ]) {
+    const proof = renderHtmlDocument(template, proofPath, origin);
+    const proofModel = getDocumentModel(proofPath, origin);
+    assert.equal(proof.status, 200, proofPath);
+    assert.equal(proofModel.indexable, false, proofPath);
+    assert.equal(proofModel.robots, 'noindex, nofollow', proofPath);
+    assert.equal(proofModel.canonicalUrl, `${origin}/generators/giveaway-draw`, proofPath);
+    assert.match(proof.html, /noindex, nofollow/);
+    assert.match(proof.html, /rel="canonical" href="https:\/\/preview\.example\.workers\.dev\/generators\/giveaway-draw"/);
+    assert.equal(proof.html.includes('/generators/giveaway-draw/proof'), false, proofPath);
+    assert.equal(proof.html.includes('rel="canonical" href="https://preview.example.workers.dev/generators/giveaway-draw/proof"'), false);
+    assert.equal(buildSitemapXml(origin).includes(proofPath), false);
+  }
+});
+
 test('unlisted utilities stay out of the sitemap and are not indexed', () => {
   const rendered = renderHtmlDocument(template, '/generators/test-credit-cards', origin);
   const model = getDocumentModel('/generators/test-credit-cards', origin);
@@ -215,6 +269,16 @@ test('worker serves origin-based HTML, redirects aliases, and 404s unknown paths
   );
   assert.equal(cards.status, 200);
   assert.match(cards.headers.get('X-Robots-Tag') ?? '', /noindex/);
+
+  const proof = await worker.fetch(
+    new Request('https://preview.example.workers.dev/generators/giveaway-draw/proof'),
+    env,
+  );
+  assert.equal(proof.status, 200);
+  assert.match(proof.headers.get('X-Robots-Tag') ?? '', /noindex, nofollow/);
+  const proofHtml = await proof.text();
+  assert.match(proofHtml, /rel="canonical" href="https:\/\/preview\.example\.workers\.dev\/generators\/giveaway-draw"/);
+  assert.equal(proofHtml.includes('giveaway-draw/proof'), false);
 
   const alias = await worker.fetch(new Request('https://preview.example.workers.dev/seo-geo'), env);
   assert.equal(alias.status, 301);
