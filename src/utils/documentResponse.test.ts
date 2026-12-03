@@ -88,7 +88,10 @@ test('sitemap lists only the approved public URLs', () => {
   assert.equal(sitemap.includes('/seo-geo'), false);
   assert.equal(sitemap.includes('boggle'), false);
   assert.equal(sitemap.includes('randomkit.pro'), false);
-  assert.equal(locs.length, 14);
+  assert.equal(locs.length, 15);
+  assert.equal(locs.filter((loc) => loc.includes('/generators/test-address')).length, 1);
+  assert.equal(sitemap.includes('los-angeles'), false);
+  assert.equal(sitemap.includes('/generators/test-address/'), false);
   assert.ok(locs.includes(`${origin}/generators/giveaway-draw`));
   assert.equal(sitemap.includes('/generators/giveaway-draw/proof'), false);
   assert.equal(sitemap.includes('proof=1'), false);
@@ -108,6 +111,11 @@ test('robots and llms.txt match the public pages', () => {
   assert.equal(llms.includes('All 40'), false);
   assert.ok(llms.includes(`${origin}/methods`));
   assert.ok(llms.includes(`${origin}/privacy`));
+  assert.ok(llms.includes(`${origin}/generators/test-address`));
+  assert.match(llms, /not real residences/i);
+  assert.match(llms, /third-party services/);
+  assert.match(llms, /eleven tools/);
+  assert.equal(llms.includes('randomkit.pro'), false);
 });
 
 test('every indexable URL has unique crawlable copy and matching JSON-LD', () => {
@@ -219,6 +227,60 @@ test('the giveaway page is indexable and proof documents are not', () => {
   }
 });
 
+test('the test-address page is one indexable URL and city paths stay 404', () => {
+  const rendered = renderHtmlDocument(template, '/generators/test-address', origin);
+  const model = getDocumentModel('/generators/test-address', origin);
+  assert.equal(rendered.status, 200);
+  assert.equal(model.indexable, true);
+  assert.equal(model.robots, 'index, follow');
+  assert.match(rendered.html, /<title>Test Address Generator for Forms and QA \| RandomKit<\/title>/);
+  assert.match(rendered.html, /<h1>Synthetic test addresses for forms and QA<\/h1>/);
+  assert.match(rendered.html, /Fictional synthetic test data/);
+  assert.match(rendered.html, /Not a real residence/);
+  assert.match(rendered.html, /href="\/methods"/);
+  assert.match(rendered.html, /href="\/generators\/password-generator"/);
+  assert.equal(rendered.html.includes('test-credit-cards'), false);
+  assert.equal(rendered.html.includes('randomkit.pro'), false);
+
+  const queried = renderHtmlDocument(template, '/generators/test-address?country=UK&seed=abc', origin);
+  const queriedModel = getDocumentModel('/generators/test-address?country=UK&seed=abc', origin);
+  assert.equal(queried.status, 200);
+  assert.equal(queriedModel.canonicalUrl, `${origin}/generators/test-address`);
+  assert.match(queried.html, /rel="canonical" href="https:\/\/preview\.example\.workers\.dev\/generators\/test-address"/);
+  assert.equal(queried.html.includes('rel="canonical" href="https://preview.example.workers.dev/generators/test-address?'), false);
+
+  for (const path of ['/generators/test-address/los-angeles', '/generators/test-address/london', '/generators/test-address-houston']) {
+    const missing = renderHtmlDocument(template, path, origin);
+    assert.equal(missing.status, 404, path);
+    assert.match(missing.html, /<h1>Page not found<\/h1>/);
+  }
+
+  const home = renderHtmlDocument(template, '/', origin);
+  assert.match(home.html, /Form test data/);
+  assert.match(home.html, /Are these real addresses\?/);
+  assert.match(home.html, /href="\/generators\/test-address"/);
+  assert.match(home.html, /href="\/methods"/);
+  assert.match(home.html, /form-test data/);
+
+  const methods = renderHtmlDocument(template, '/methods', origin);
+  assert.match(methods.html, /Form-test addresses/);
+  assert.match(methods.html, /555-0100/);
+  assert.match(methods.html, /example\.com/);
+  assert.match(methods.html, /Verified against the implementation on 2026-12-03/);
+  assert.equal(methods.html.includes('test-credit-cards'), false);
+
+  const password = renderHtmlDocument(template, '/generators/password-generator', origin);
+  assert.match(password.html, /href="\/generators\/test-address"/);
+
+  const about = renderHtmlDocument(template, '/about', origin);
+  assert.match(about.html, /eleven tools/);
+  assert.match(about.html, /does not output real resident PII/);
+
+  const privacy = renderHtmlDocument(template, '/privacy', origin);
+  assert.match(privacy.html, /form-test data/);
+  assert.match(privacy.html, /does not output real resident PII/);
+});
+
 test('unlisted utilities stay out of the sitemap and are not indexed', () => {
   const rendered = renderHtmlDocument(template, '/generators/test-credit-cards', origin);
   const model = getDocumentModel('/generators/test-credit-cards', origin);
@@ -284,11 +346,32 @@ test('worker serves origin-based HTML, redirects aliases, and 404s unknown paths
   assert.equal(alias.status, 301);
   assert.equal(alias.headers.get('location'), 'https://preview.example.workers.dev/methods');
 
+  const address = await worker.fetch(
+    new Request('https://preview.example.workers.dev/generators/test-address?country=US&seed=abc'),
+    env,
+  );
+  assert.equal(address.status, 200);
+  assert.equal(address.headers.get('X-Robots-Tag'), null);
+  const addressHtml = await address.text();
+  assert.match(addressHtml, /<title>Test Address Generator for Forms and QA \| RandomKit<\/title>/);
+  assert.match(addressHtml, /<h1>Synthetic test addresses for forms and QA<\/h1>/);
+  assert.match(addressHtml, /rel="canonical" href="https:\/\/preview\.example\.workers\.dev\/generators\/test-address"/);
+  assert.equal(addressHtml.includes('randomkit.pro'), false);
+
+  const city = await worker.fetch(
+    new Request('https://preview.example.workers.dev/generators/test-address/los-angeles'),
+    env,
+  );
+  assert.equal(city.status, 404);
+
   const sitemap = await worker.fetch(new Request('https://preview.example.workers.dev/sitemap.xml'), env);
   assert.equal(sitemap.status, 200);
   const xml = await sitemap.text();
   assert.equal(xml.includes('https://preview.example.workers.dev/methods'), true);
+  assert.equal(xml.includes('https://preview.example.workers.dev/generators/test-address'), true);
+  assert.equal(xml.split('/generators/test-address').length - 1, 1);
   assert.equal(xml.includes('test-credit-cards'), false);
+  assert.equal(xml.includes('los-angeles'), false);
 
   const asset = await worker.fetch(new Request('https://preview.example.workers.dev/assets/app.js'), env);
   assert.equal(asset.status, 404);

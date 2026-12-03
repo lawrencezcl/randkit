@@ -59,6 +59,19 @@ export function PublicProse({ page, showIntro = true, onNavigate }: PublicProseP
         </section>
       )}
 
+      {page.notes?.map((note) => (
+        <section key={note.title} aria-labelledby={`${page.path}-${note.title}`} className="max-w-3xl space-y-3">
+          <h2 id={`${page.path}-${note.title}`} className="font-display text-xl font-bold text-gray-900">
+            {note.title}
+          </h2>
+          {note.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="text-sm sm:text-base text-gray-700 leading-relaxed">
+              {paragraph}
+            </p>
+          ))}
+        </section>
+      ))}
+
       {page.faqs.length > 0 && (
         <section aria-labelledby={`${page.path}-questions`} className="max-w-3xl space-y-4">
           <h2 id={`${page.path}-questions`} className="font-display text-xl font-bold text-gray-900">
@@ -69,6 +82,21 @@ export function PublicProse({ page, showIntro = true, onNavigate }: PublicProseP
               <details key={faq.question} className="group p-5" open>
                 <summary className="cursor-pointer font-medium text-gray-900">{faq.question}</summary>
                 <p className="mt-3 text-sm text-gray-600 leading-relaxed">{faq.answer}</p>
+                {faq.links && faq.links.length > 0 && (
+                  <ul className="mt-3 space-y-1 text-sm">
+                    {faq.links.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          onClick={(event) => follow(event, link.href)}
+                          className="font-medium text-blue-800 hover:underline underline-offset-4"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </details>
             ))}
           </div>

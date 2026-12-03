@@ -5,6 +5,7 @@ import {
   NOT_FOUND_COPY,
   PUBLIC_TOOLS,
   SITE_NAME,
+  publicToolGroups,
   type PublicPage,
   classifyPath,
   isGiveawayProofDocument,
@@ -173,12 +174,22 @@ function sectionList(title: string, items: string[]): string {
 function faqSection(page: PublicPage): string {
   if (page.faqs.length === 0) return '';
   const blocks = page.faqs
-    .map(
-      (faq) =>
-        `<section><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></section>`,
-    )
+    .map((faq) => {
+      const links = faq.links && faq.links.length > 0 ? linkList(faq.links) : '';
+      return `<section><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>${links}</section>`;
+    })
     .join('');
   return `<section><h2>Questions</h2>${blocks}</section>`;
+}
+
+function notesSection(page: PublicPage): string {
+  if (!page.notes || page.notes.length === 0) return '';
+  return page.notes
+    .map((note) => {
+      const paragraphs = note.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('');
+      return `<section><h2>${escapeHtml(note.title)}</h2>${paragraphs}</section>`;
+    })
+    .join('');
 }
 
 function relatedSection(page: PublicPage): string {
@@ -187,11 +198,18 @@ function relatedSection(page: PublicPage): string {
 }
 
 function toolDirectory(): string {
-  const cards = PUBLIC_TOOLS.map(
-    (tool) =>
-      `<li><h3><a href="${escapeHtml(tool.path)}">${escapeHtml(tool.h1)}</a></h3><p>${escapeHtml(tool.lead)}</p></li>`,
-  ).join('');
-  return `<section><h2>Tools</h2><ul>${cards}</ul></section>`;
+  return publicToolGroups()
+    .map((group) => {
+      const cards = group.tools
+        .map(
+          (tool) =>
+            `<li><h3><a href="${escapeHtml(tool.path)}">${escapeHtml(tool.h1)}</a></h3><p>${escapeHtml(tool.lead)}</p></li>`,
+        )
+        .join('');
+      const note = group.note ? `<p>${escapeHtml(group.note)}</p>` : '';
+      return `<section><h2>${escapeHtml(group.title)}</h2>${note}<ul>${cards}</ul></section>`;
+    })
+    .join('');
 }
 
 const STATIC_STYLE = `<style>
@@ -222,7 +240,7 @@ function chrome(currentPath: string, main: string): string {
       return `<a href="${escapeHtml(item.href)}"${current}>${escapeHtml(item.label)}</a>`;
     })
     .join('');
-  return `${STATIC_STYLE}<div class="rk-static"><a class="skip" href="#main">Skip to content</a><header><a href="/">${SITE_NAME}</a><nav aria-label="Primary">${navHtml}</nav></header><main id="main">${main}</main><footer><p>${escapeHtml(FREE_LINE)} Lists and passwords are not uploaded.</p><nav aria-label="Footer">${linkList([
+  return `${STATIC_STYLE}<div class="rk-static"><a class="skip" href="#main">Skip to content</a><header><a href="/">${SITE_NAME}</a><nav aria-label="Primary">${navHtml}</nav></header><main id="main">${main}</main><footer><p>${escapeHtml(FREE_LINE)} Lists, passwords, and form-test data are not uploaded.</p><nav aria-label="Footer">${linkList([
     { href: '/methods', label: 'Methods' },
     { href: '/about', label: 'About' },
     { href: '/privacy', label: 'Privacy' },
@@ -243,7 +261,7 @@ function renderPublicBody(page: PublicPage, preface = ''): string {
         ? '<p>Opening a tool loads its controls, which need JavaScript. You can still read what each tool does and follow the links.</p>'
         : '';
   const tools = page.path === '/' ? toolDirectory() : '';
-  const main = `${crumb}<h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.lead)}</p><p>${escapeHtml(page.summary)}</p>${preface}${jsNote}${tools}${sectionList(page.stepsTitle, page.steps)}${sectionList(page.limitsTitle, page.limits)}${faqSection(page)}${relatedSection(page)}`;
+  const main = `${crumb}<h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.lead)}</p><p>${escapeHtml(page.summary)}</p>${preface}${jsNote}${tools}${sectionList(page.stepsTitle, page.steps)}${sectionList(page.limitsTitle, page.limits)}${notesSection(page)}${faqSection(page)}${relatedSection(page)}`;
   return chrome(page.path, main);
 }
 
@@ -469,9 +487,9 @@ export function buildLlmsTxt(origin: string): string {
   ).join('\n');
   return `# ${SITE_NAME}
 
-> ${SITE_NAME} is an English-language set of browser tools for random draws you can replay with a seed. Fresh draws use Web Crypto. Lists and passwords stay in the browser.
+> ${SITE_NAME} is an English-language set of browser tools for random draws you can replay with a seed, plus fictional form-test addresses. Fresh draws use Web Crypto. Lists, passwords, and form-test data stay in the browser.
 
-The public pages are the homepage, ten tools, a methods page, an about page, and a privacy policy. Canonical URLs use the host that served the page unless a public origin is configured for a host that is actually in use.
+The public pages are the homepage, eleven tools, a methods page, an about page, and a privacy policy. Canonical URLs use the host that served the page unless a public origin is configured for a host that is actually in use.
 
 ## Public pages
 ${lines}
@@ -481,7 +499,9 @@ Fresh integers use rejection sampling over crypto.getRandomValues. Shuffles use 
 
 A giveaway draw first locks a SHA-256 digest of a canonical JSON list, then draws with the same Fisher-Yates path. The proof link omits the full list. Mulberry32 has a 32-bit state and a short seed can be brute-forced. See the methods page. Verified against the implementation on ${CONTENT_REVISION}.
 
+Form-test addresses (${origin}/generators/test-address) are fictional rows for forms and QA. They cover the United States, the United Kingdom, Canada, and Australia on one page. A country and seed query replays a row. The canonical URL is the path without a query. Streets and house numbers are invented. City and region names are administrative, and the postal code is chosen from a table so it matches that place. The rows are not real residences. Do not use them for mail, billing, KYC, or creating accounts on third-party services. The page does not output national IDs, payment cards, or a mailbox that receives mail. See the methods page. Verified against the implementation on ${CONTENT_REVISION}.
+
 ## Privacy
-The application does not upload list text or passwords, does not set its own cookies, and does not use localStorage. See ${origin}/privacy.
+The application does not upload list text, passwords, or form-test data, does not set its own cookies, and does not use localStorage. See ${origin}/privacy.
 `;
 }

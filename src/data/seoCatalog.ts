@@ -11,7 +11,7 @@ export interface FaqItem {
   answer: string;
 }
 
-export type GeneratorKind = 'dataset' | 'list' | 'number-game' | 'devdata' | 'custom-data' | 'giveaway';
+export type GeneratorKind = 'dataset' | 'list' | 'number-game' | 'devdata' | 'custom-data' | 'giveaway' | 'form-test';
 
 export interface GeneratorMeta {
   slug: string;
@@ -784,6 +784,36 @@ export const GENERATORS: GeneratorMeta[] = [
     ],
     useCases: ['Vault master passwords', 'Memorable passphrases', 'API secret scaffolding'],
     relatedSlugs: ['random-ip-addresses', 'random-mac-addresses', 'random-emails', 'random-colors'],
+  },
+  {
+    slug: 'test-address',
+    name: 'Test address generator',
+    shortName: 'Test address',
+    category: 'devdata',
+    categoryLabel: 'Form test data',
+    kind: 'form-test',
+    seoTitle: 'Test Address Generator for Forms and QA | RandomKit',
+    metaDescription:
+      'Fictional synthetic test data. Not a real residence. Not for mail, billing, KYC, or creating accounts on third-party services.',
+    h1: 'Synthetic test addresses for forms and QA',
+    tagline: 'Format-correct fictional addresses for form tests, with a seed that replays the same rows.',
+    answerFirstSummary:
+      'The test-address tool builds fictional street addresses for the United States, the United Kingdom, Canada, and Australia. Streets are invented. The city, region, and postal code come from a built-in table so they match. A seed replays the rows. The output is not a real residence.',
+    algorithmNote: 'Invented streets · City and postal table · FNV-1a · Mulberry32 seed',
+    howToSteps: [
+      'Choose US, UK, CA, or AU.',
+      'Leave name, phone, email, and company off unless the form you are testing has those fields.',
+      'Copy the labeled fields, the one-line address, JSON, or a CSV of up to 20 rows. Use the seed link to replay them.',
+    ],
+    faqs: [
+      {
+        question: 'Are these real addresses?',
+        answer:
+          'No. They are fictional form-test data. Do not mail them or use them to open an account on a third-party service.',
+      },
+    ],
+    useCases: ['Checkout form QA', 'Staging fixtures', 'UI mockups'],
+    relatedSlugs: ['password-generator'],
   },
   {
     slug: 'random-addresses',

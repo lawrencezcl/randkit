@@ -27,7 +27,7 @@ export function Footer({ onNavigate }: FooterProps) {
               RandomKit
             </a>
             <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-              RandomKit tools are free to use in the browser. Lists and passwords are not uploaded.
+              RandomKit tools are free to use in the browser. Lists, passwords, and form-test data are not uploaded.
             </p>
           </div>
 

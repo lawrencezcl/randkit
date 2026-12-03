@@ -1,5 +1,6 @@
 import { PASSPHRASE_WORDS } from './datasets.ts';
 import { GENERATOR_MAP } from './seoCatalog.ts';
+import { TEST_ADDRESS_NOTICE } from '../utils/testAddress.ts';
 
 export const SITE_NAME = 'RandomKit';
 
@@ -11,11 +12,17 @@ export const PASSPHRASE_WORD_COUNT = PASSPHRASE_WORDS.length;
 export interface PublicFaq {
   question: string;
   answer: string;
+  links?: PublicLink[];
 }
 
 export interface PublicLink {
   href: string;
   label: string;
+}
+
+export interface PublicNote {
+  title: string;
+  paragraphs: string[];
 }
 
 export interface PublicPage {
@@ -31,8 +38,11 @@ export interface PublicPage {
   steps: string[];
   limitsTitle: string;
   limits: string[];
+  notes?: PublicNote[];
   faqs: PublicFaq[];
   related: PublicLink[];
+  /** Optional homepage group. Tools without a group stay in the main list. */
+  group?: string;
   kind: 'home' | 'tool' | 'article' | 'legal';
   indexable: boolean;
   ogType: 'website' | 'article';
@@ -49,13 +59,13 @@ function tool(path: string, label: string): PublicLink {
 export const PUBLIC_PAGES: PublicPage[] = [
   {
     path: '/',
-    title: 'RandomKit — fair list shuffles, teams, dice, and passwords',
+    title: 'RandomKit — fair list shuffles, teams, dice, passwords, and form-test data',
     description:
-      'Shuffle a list, split teams, roll dice, or make a password in your browser. Fresh draws use Web Crypto. A seed link repeats the same result.',
+      'Shuffle a list, split teams, roll dice, make a password, or generate fictional form-test data in your browser. Fresh draws use Web Crypto. A seed link repeats the same result.',
     h1: 'Fair random draws you can replay',
-    lead: 'Browser tools for lists, teams, dice, decisions, and passwords, with a seed you can share.',
+    lead: 'Browser tools for lists, teams, dice, decisions, passwords, and form-test data, with a seed you can share.',
     summary:
-      'RandomKit runs shuffles, giveaway draws, team splits, dice, decisions, and passwords in your browser. A fresh draw reads randomness from Web Crypto. A link with ?seed= repeats that draw when the inputs are the same. The giveaway draw can lock a digest of the list before the seed is chosen. The list or password you type is not uploaded.',
+      'RandomKit runs shuffles, giveaway draws, team splits, dice, decisions, and passwords in your browser. A fresh draw reads randomness from Web Crypto. A link with ?seed= repeats that draw when the inputs are the same. The giveaway draw can lock a digest of the list before the seed is chosen. The list or password you type is not uploaded. A separate form-test tool builds fictional addresses for QA. Those rows are not real residences and are not raffle draws.',
     stepsTitle: 'How a draw works',
     steps: [
       'Pick a tool and enter the list or settings you actually want to use.',
@@ -77,10 +87,19 @@ export const PUBLIC_PAGES: PublicPage[] = [
       {
         question: 'Which pages are the public tools?',
         answer:
-          'The homepage links the verifiable giveaway draw, list randomizer, team generator, pair generator, Secret Santa, draft order, password generator, dice roller, random numbers, and decision maker, plus a methods page that documents the algorithms.',
+          'The homepage links the verifiable giveaway draw, list randomizer, team generator, pair generator, Secret Santa, draft order, password generator, dice roller, random numbers, decision maker, and test address generator, plus a methods page that documents the algorithms.',
+      },
+      {
+        question: 'Are these real addresses?',
+        answer:
+          'No. The test-address tool builds fictional form data in your browser. City and region names can be real administrative names, and the postal code matches that place in the built-in table. The street and the house number are invented. A row is not a residence, it is not mailable, and it is not for KYC or for opening an account on a third-party service. The methods page describes the rules.',
+        links: [
+          { href: '/generators/test-address', label: 'Test address generator' },
+          { href: '/methods', label: 'How form-test addresses are built' },
+        ],
       },
     ],
-    related: [methodsLink, aboutLink, privacyLink],
+    related: [tool('/generators/test-address', 'Test address generator'), methodsLink, aboutLink, privacyLink],
     kind: 'home',
     indexable: true,
     ogType: 'website',
@@ -363,6 +382,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
       },
     ],
     related: [
+      tool('/generators/test-address', 'Test address generator'),
       tool('/generators/decision-maker', 'Decision maker'),
       tool('/generators/random-numbers', 'Random numbers'),
       methodsLink,
@@ -487,6 +507,62 @@ export const PUBLIC_PAGES: PublicPage[] = [
     ogType: 'website',
   },
   {
+    path: '/generators/test-address',
+    title: 'Test Address Generator for Forms and QA | RandomKit',
+    description: `${TEST_ADDRESS_NOTICE} A seed replays the same format-correct rows in your browser.`,
+    h1: 'Synthetic test addresses for forms and QA',
+    lead: `${TEST_ADDRESS_NOTICE} A seed replays the same format-correct rows in your browser.`,
+    summary:
+      'Choose the United States, the United Kingdom, Canada, or Australia on this page. RandomKit invents the street and house number, then pairs a real city and region with a postal code from a table shipped with the site, so those fields agree. Optional name, phone, email, and company stay off until you turn them on. Phone lines are reserved fiction numbers. Emails use example.com, example.net, example.org, or example.test. The work happens in the browser. A postal database or a carrier API should still reject the row.',
+    stepsTitle: 'Steps',
+    steps: [
+      'Choose the United States, the United Kingdom, Canada, or Australia.',
+      'Leave fictional name, reserved phone, example.com email, and fictional company off unless the form you are testing asks for them.',
+      'Generate a row. Copy the labeled fields, the one-line address, the JSON, or a CSV of up to 20 rows.',
+      'Copy the seed link when a later run should rebuild the same rows. The link stores the country and the seed, not a real person.',
+    ],
+    limitsTitle: 'Limits',
+    limits: [
+      'Streets and house numbers are invented. City and region names are real administrative names. The postal code matches that city in the built-in table. Nothing here is a checked delivery point.',
+      'Optional name, phone, email, and company stay off until you enable them. Phone lines are reserved fiction numbers. Emails use example.com, example.net, example.org, or example.test.',
+      'The page does not produce national ID numbers, payment cards, a VIN, or a mailbox that receives mail.',
+      'A postal database, a carrier API, or a KYC check should reject these rows. That is the expected result.',
+      'Do not mail a row, pay with it, or use it to sign up on a third-party service that requires a real address.',
+      'The methods page lists the format rules, the postal table, the reserved phone and email ranges, and the checks this output will still fail.',
+    ],
+    faqs: [
+      {
+        question: 'Are these real addresses?',
+        answer:
+          'No. The street and house number are invented. The city and region are real administrative names, and the postal code matches that city in the built-in table. The row is not a residence.',
+      },
+      {
+        question: 'Can I mail one, or use it as a billing address?',
+        answer:
+          'No. Do not mail these rows, and do not use them for billing, KYC, or an account on a third-party service that asks for a real address.',
+      },
+      {
+        question: 'Will a postal or shipping check accept them?',
+        answer:
+          'A format check might. A delivery database usually will not. These rows are not a result from a postal operator or a carrier API. If a test needs that check to pass, mock the service in a staging environment.',
+      },
+      {
+        question: 'Can I register somewhere with one?',
+        answer: 'No. Do not use a generated row to sign up on a service that requires a real address.',
+      },
+    ],
+    related: [
+      tool('/generators/password-generator', 'Password generator'),
+      methodsLink,
+      privacyLink,
+      tool('/', 'All tools'),
+    ],
+    group: 'Form test data',
+    kind: 'tool',
+    indexable: true,
+    ogType: 'website',
+  },
+  {
     path: '/methods',
     title: 'How RandomKit draws, and how to check a seed | RandomKit',
     description:
@@ -494,7 +570,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
     h1: 'How the draws work',
     lead: 'The algorithms on this page are the ones the tools run.',
     summary:
-      'RandomKit uses Web Crypto for fresh draws and a documented deterministic generator when a seed is present. A giveaway draw adds a SHA-256 lock of the list before that seed is chosen. This page states those algorithms, including what a shared seed can and cannot prove. It is the reference for the public tools, not a ranking of other websites.',
+      'RandomKit uses Web Crypto for fresh draws and a documented deterministic generator when a seed is present. A giveaway draw adds a SHA-256 lock of the list before that seed is chosen. This page states those algorithms, including what a shared seed can and cannot prove. It also documents the form-test address tool: fictional rows, not real residences. It is the reference for the public tools, not a ranking of other websites.',
     stepsTitle: 'Algorithms in use',
     steps: [
       'Fresh integers use rejection sampling on crypto.getRandomValues. Values at or above the largest multiple of the span are discarded. The remainder is the offset from the minimum.',
@@ -515,6 +591,24 @@ export const PUBLIC_PAGES: PublicPage[] = [
       'Mulberry32, published by Tommy Ettinger, is seeded here from a 32-bit FNV-1a hash of the seed string. There are 4294967296 possible streams, and a short seed can be brute-forced. Replay proves that this seed and this locked list produce these results. If the organizer did not publish the digest before the draw, a seed cannot be proven un-tried. The tools do not notarize a result and do not make cheating impossible.',
       'Verified against the implementation on 2026-12-03.',
     ],
+    notes: [
+      {
+        title: 'Form-test addresses',
+        paragraphs: [
+          `${TEST_ADDRESS_NOTICE} The test-address page returns fictional rows for form and QA checks in the United States, the United Kingdom, Canada, and Australia. One page holds all four countries. The country control and the seed are written as a query, for example country=US and seed= followed by the seed. That query does not create a separate URL for a city, a state, or a postcode. The canonical path stays /generators/test-address.`,
+          'The format rules are the ones the code applies. A US postal code is five digits taken from the list stored for that city. A UK postcode keeps the outward code stored for that city and adds an inward code of one digit and two letters. A Canadian postal code keeps the forward sortation area stored for that city and finishes in the A1A 1A1 pattern, using only the letters that pattern allows. An Australian postcode is the four-digit code stored for that city. The region field is the state, province, or nation stored on the same row.',
+          'City and postal consistency comes from that table, which is written in the source. Each row pairs a real city name with the region it belongs to and with a postal code or prefix for that place. The table is administrative names and codes. It is not a file of households, and it was not scraped from an open-address dataset. London uses the E1 outward code. The London phone, when you turn it on, is the Ofcom London drama block (020 7946 0xxx), not a line at the invented street and not a Westminster delivery point.',
+          'The street and the house number are invented on each draw. Street words are a fixed list written for this tool. House numbers are integers from that draw, from 12 through 987. They are not door numbers taken from a map of real homes. The generator also rejects a short list of well-known real places, including the White House and 10 Downing Street. A unit, apartment, or flat is often left blank. Nothing on the page opens a map to the door.',
+          'A fresh draw reads a new seed from Web Crypto and then replays that seed. Opening the same seed and the same country runs the same FNV-1a hash and Mulberry32 stream used by the other tools. Each row mixes the seed with the country code and the row index, so a longer batch keeps the earlier rows. Optional fields use a second stream. That stream always draws a name, a phone, an email, and a company, and the page keeps only the ones you turned on, so the street does not move. The same seed and the same settings produce the same output. That path is for replay, not a fresh cryptographic draw, and it does not prove that a result was committed in advance.',
+          'Name, phone, email, and company stay off unless you turn them on. A name is two words from a small list written for this tool. It is not a claim that a person exists. A US or Canadian phone uses a real area code for the city and a line from 555-0100 through 555-0199, the NANPA block reserved for fiction. Canada uses that block because Canadian numbers are part of the North American Numbering Plan. A UK phone uses the Ofcom drama range stored for that city: 0161 496 0xxx in Manchester, 0117 496 0xxx in Bristol, 0113 496 0xxx in Leeds, 0131 496 0xxx in Edinburgh, 029 2018 0xxx in Cardiff, 0121 496 0xxx in Birmingham, 0151 496 0xxx in Liverpool, 0141 496 0xxx in Glasgow, 028 9649 6xxx in Belfast, 0191 498 0xxx in Newcastle upon Tyne, and 020 7946 0xxx in London. An Australian phone uses the ACMA fiction range for the state: area code 02, 03, 07, or 08, then 5550 and four digits. An email uses only example.com, example.net, example.org, or example.test. A company name is two invented words, the word Sample, and a suffix such as Inc, Ltd, or Pty Ltd.',
+          'The tool never outputs an SSN, a national ID, a passport number, a driver license number, a payment-card number, a VIN, or an inbox that can receive mail.',
+          'A shape check can pass. The field count, the ZIP length, the postcode pattern, and a state dropdown are what this output is for. A delivery check usually fails. These rows are not a USPS, Canada Post, Royal Mail, or Australia Post result, and they are not a CASS or carrier-API result. If a test needs a real delivery point, mock that check in a staging environment. Do not use a real household to get past it.',
+          'Do not mail these rows, do not use them for billing or KYC, and do not use them to open an account on a service that asks for a real address. They are not residences.',
+          'A separate unlisted utility can print Luhn check digits for a form test. It is not in the sitemap, this section does not link to it, and those numbers are not bank cards.',
+          'Verified against the implementation on 2026-12-03.',
+        ],
+      },
+    ],
     faqs: [
       {
         question: 'Where does a fresh draw get its randomness?',
@@ -524,10 +618,11 @@ export const PUBLIC_PAGES: PublicPage[] = [
       {
         question: 'Does the site log my list?',
         answer:
-          'The application does not send list text or passwords to an API. A normal page request still includes the URL. The privacy page describes that boundary.',
+          'The application does not send list text, passwords, or form-test rows to an API. A normal page request still includes the URL. The privacy page describes that boundary.',
       },
     ],
     related: [
+      tool('/generators/test-address', 'Test address generator'),
       tool('/generators/giveaway-draw', 'Verifiable giveaway draw'),
       tool('/generators/list-randomizer', 'List randomizer'),
       tool('/generators/password-generator', 'Password generator'),
@@ -544,20 +639,21 @@ export const PUBLIC_PAGES: PublicPage[] = [
     description:
       'What RandomKit is, how the public pages are chosen, and what the publisher has not published yet.',
     h1: 'About RandomKit',
-    lead: 'A small set of browser tools for random draws you can explain and replay.',
+    lead: 'A small set of browser tools for random draws and fictional form-test data you can explain and replay.',
     summary:
-      'RandomKit is an English-language site for a short list of random tools: shuffles, groups, dice, numbers, decisions, and passwords. The methods page documents the algorithms. The operator has not yet supplied a personal or company name, or a public contact address. This page will name them when that information is provided.',
+      'RandomKit is an English-language site for a short list of random tools: shuffles, groups, dice, numbers, decisions, passwords, and fictional form-test addresses. The methods page documents the algorithms. The tool does not output real resident PII. The operator has not yet supplied a personal or company name, or a public contact address. This page will name them when that information is provided.',
     stepsTitle: 'Editorial principles',
     steps: [
       'The methods page describes the algorithms the code runs, including the difference between a fresh Web Crypto draw and a seeded replay.',
       'Public pages do not invent review scores, traffic numbers, or list sizes. The passphrase word count is the length of the list in the source.',
-      'The public index is the homepage, ten tools, the methods page, this page, and the privacy page.',
+      'The public index is the homepage, eleven tools, the methods page, this page, and the privacy page.',
+      'Form-test addresses are fictional. The tool does not output real resident PII, and it does not output national IDs, payment cards, or a mailbox that receives mail.',
       'Do not treat a guessed name or email address as the operator. None has been published.',
     ],
     limitsTitle: 'Scope',
     limits: [
       'RandomKit is a software utility. It is not a raffle auditor, a password manager, or a source of professional advice.',
-      'Other utilities may still open if you request their URL directly. They are not part of the public index and are not linked from these pages.',
+      'Other utilities may still open if you request their URL directly. They are not part of the public index and are not linked from these pages. An unlisted Luhn test-number utility stays out of this index.',
       'Canonical links use the host that served the page, unless a public origin is configured for a host that is actually serving the site.',
     ],
     faqs: [
@@ -576,16 +672,17 @@ export const PUBLIC_PAGES: PublicPage[] = [
     path: '/privacy',
     title: 'Privacy policy | RandomKit',
     description:
-      'Lists and passwords stay in the browser. RandomKit does not add an account, an analytics tag, or its own cookies.',
+      'Lists, passwords, and form-test data stay in the browser. RandomKit does not add an account, an analytics tag, or its own cookies.',
     h1: 'Privacy',
-    lead: 'Lists, rosters, and passwords are processed in your browser.',
+    lead: 'Lists, rosters, passwords, and form-test data are processed in your browser.',
     summary:
-      'RandomKit does not ask you to create an account, and the application code does not write your lists or passwords to a database or to browser storage. The tools calculate results in the page. This policy describes that behavior. It is not a promise about every log a hosting network might keep on its own.',
+      'RandomKit does not ask you to create an account, and the application code does not write your lists, passwords, or form-test data to a database or to browser storage. The tools calculate results in the page. A test address, and any optional fictional name, reserved phone, or example.com email, is generated in the browser. The tool does not output real resident PII. This policy describes that behavior. It is not a promise about every log a hosting network might keep on its own.',
     stepsTitle: 'What the application does',
     steps: [
-      'Shuffles, team splits, pairs, Secret Santa, draft order, giveaway draws, dice, numbers, decisions, and passwords run in the page. Results stay in memory until you copy them, export them, or leave.',
+      'Shuffles, team splits, pairs, Secret Santa, draft order, giveaway draws, dice, numbers, decisions, passwords, and form-test addresses run in the page. Results stay in memory until you copy them, export them, or leave.',
       'The application does not set its own cookies and does not use localStorage or sessionStorage.',
       'A seed URL contains the seed code, not your list. Replaying a result requires the same list on the device that opens the link.',
+      'A test-address link contains the country, the seed, and any optional switches you turned on. It does not contain a real person, because the tool does not have one. After you copy a result, what happens to that text depends on where you paste it.',
       'Giveaway lists are still not uploaded. A proof link includes the digest, the settings, the seed, and the drawn names, and it omits the full list by default. A proof file downloaded in the browser does the same unless you opt in, and that file is not uploaded.',
       'The pages load typefaces from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Your browser contacts Google to fetch those files.',
     ],
@@ -607,7 +704,12 @@ export const PUBLIC_PAGES: PublicPage[] = [
           'No. Copy the password yourself. Reloading the page discards it. The privacy of that copy then depends on where you pasted it.',
       },
     ],
-    related: [aboutLink, methodsLink, tool('/generators/password-generator', 'Password generator')],
+    related: [
+      aboutLink,
+      methodsLink,
+      tool('/generators/password-generator', 'Password generator'),
+      tool('/generators/test-address', 'Test address generator'),
+    ],
     kind: 'legal',
     indexable: true,
     ogType: 'article',
@@ -625,6 +727,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
       'You are responsible for a password or other secret you copy into another system.',
       'A shared seed replays a result. It is not a certificate that a contest was run fairly.',
       'Sample values from any unlisted utility, including test numbers, are synthetic fixtures. They are not real payment instruments or real people’s records.',
+      'Form-test addresses are fictional. Do not use one as a real residence, for mail, for KYC, or to open an account on a third-party service.',
     ],
     limitsTitle: 'No warranty',
     limits: [
@@ -665,6 +768,26 @@ export const INDEXABLE_PAGES = PUBLIC_PAGES.filter((page) => page.indexable);
 export const INDEXABLE_PATHS = INDEXABLE_PAGES.map((page) => page.path);
 
 export const PUBLIC_TOOLS = PUBLIC_PAGES.filter((page) => page.kind === 'tool');
+
+export interface ToolGroup {
+  title: string;
+  note?: string;
+  tools: PublicPage[];
+}
+
+export function publicToolGroups(): ToolGroup[] {
+  const formTools = PUBLIC_TOOLS.filter((tool) => tool.group === 'Form test data');
+  const drawTools = PUBLIC_TOOLS.filter((tool) => tool.group !== 'Form test data');
+  const groups: ToolGroup[] = [{ title: 'Tools', tools: drawTools }];
+  if (formTools.length > 0) {
+    groups.push({
+      title: 'Form test data',
+      note: 'Fictional values for form fields. These are not raffle draws.',
+      tools: formTools,
+    });
+  }
+  return groups;
+}
 
 export function isIndexablePath(input: string): boolean {
   return INDEXABLE_PATHS.includes(normalizePath(input));
