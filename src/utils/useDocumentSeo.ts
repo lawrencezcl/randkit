@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
-import { getSeoForRoute } from '../data/seoCatalog';
+import { getDocumentModel } from './documentResponse';
 
 export function useDocumentSeo(pathname: string) {
   useEffect(() => {
     const origin = window.location.origin;
-    const seo = getSeoForRoute(pathname, origin);
-    const canonicalUrl = `${origin}${seo.canonicalPath}`;
+    const model = getDocumentModel(pathname, origin);
 
-    document.title = seo.title;
+    document.title = model.title;
 
     const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
       let el = document.querySelector(selector) as HTMLMetaElement | null;
@@ -19,28 +18,38 @@ export function useDocumentSeo(pathname: string) {
       el.setAttribute('content', content);
     };
 
-    setMeta('meta[name="description"]', 'name', 'description', seo.description);
-    setMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
-    setMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
-    setMeta('meta[property="og:type"]', 'property', 'og:type', seo.ogType);
-    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
-    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
+    setMeta('meta[name="description"]', 'name', 'description', model.description);
+    setMeta('meta[name="robots"]', 'name', 'robots', model.robots);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', model.title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', model.description);
+    setMeta('meta[property="og:type"]', 'property', 'og:type', model.ogType);
+    setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'RandomKit');
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', model.title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', model.description);
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
+    if (model.canonicalUrl) {
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', model.canonicalUrl);
+      setMeta('meta[property="og:url"]', 'property', 'og:url', model.canonicalUrl);
+    } else if (canonical) {
+      canonical.remove();
     }
-    canonical.setAttribute('href', canonicalUrl);
 
     let ldScript = document.querySelector('script[type="application/ld+json"]') as HTMLScriptElement | null;
-    if (!ldScript) {
-      ldScript = document.createElement('script');
-      ldScript.type = 'application/ld+json';
-      document.head.appendChild(ldScript);
+    if (model.jsonLd) {
+      if (!ldScript) {
+        ldScript = document.createElement('script');
+        ldScript.type = 'application/ld+json';
+        document.head.appendChild(ldScript);
+      }
+      ldScript.textContent = JSON.stringify(model.jsonLd);
+    } else if (ldScript) {
+      ldScript.remove();
     }
-    ldScript.textContent = JSON.stringify(seo.jsonLd);
   }, [pathname]);
 }

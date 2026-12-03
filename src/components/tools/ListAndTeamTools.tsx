@@ -208,7 +208,7 @@ export function ListAndTeamTools({ slug }: ListToolProps) {
         ['Rank', 'Item'],
         shuffleResult.items.map((item, idx) => [String(idx + 1), item]),
       );
-      downloadTextFile('randkit-shuffled-list.csv', csv, 'text/csv;charset=utf-8');
+      downloadTextFile('randomkit-shuffled-list.csv', csv, 'text/csv;charset=utf-8');
     } else if (slug === 'team-generator') {
       const rows: string[][] = [];
       teamResult.teams.forEach((team) => {
@@ -216,13 +216,13 @@ export function ListAndTeamTools({ slug }: ListToolProps) {
           rows.push([team.name, member, team.leader === member ? 'Captain' : 'Member']);
         });
       });
-      downloadTextFile('randkit-teams.csv', toCsv(['Team', 'Member', 'Role'], rows), 'text/csv;charset=utf-8');
+      downloadTextFile('randomkit-teams.csv', toCsv(['Team', 'Member', 'Role'], rows), 'text/csv;charset=utf-8');
     } else if (slug === 'pair-generator') {
       const rows = pairResult.pairs.map((p, i) => [`Pair ${i + 1}`, ...p]);
-      downloadTextFile('randkit-pairs.csv', toCsv(['Group', 'Member 1', 'Member 2', 'Member 3'], rows), 'text/csv;charset=utf-8');
+      downloadTextFile('randomkit-pairs.csv', toCsv(['Group', 'Member 1', 'Member 2', 'Member 3'], rows), 'text/csv;charset=utf-8');
     } else if (slug === 'secret-santa') {
       const rows = santaResult.assignments.map((a) => [a.giver, a.receiver]);
-      downloadTextFile('randkit-secret-santa.csv', toCsv(['Giver', 'Recipient'], rows), 'text/csv;charset=utf-8');
+      downloadTextFile('randomkit-secret-santa.csv', toCsv(['Giver', 'Recipient'], rows), 'text/csv;charset=utf-8');
     } else if (slug === 'draft-order') {
       const rows: string[][] = [];
       draftResult.rounds.forEach((r) => {
@@ -231,7 +231,7 @@ export function ListAndTeamTools({ slug }: ListToolProps) {
         });
       });
       downloadTextFile(
-        'randkit-draft-board.csv',
+        'randomkit-draft-board.csv',
         toCsv(['Round', 'Slot', 'Overall Pick', 'Participant'], rows),
         'text/csv;charset=utf-8',
       );
@@ -481,7 +481,7 @@ export function ListAndTeamTools({ slug }: ListToolProps) {
             </div>
           </div>
 
-          <div className="mt-4 flex-1">
+          <div className="mt-4 flex-1" aria-live="polite">
             {slug === 'list-randomizer' && (
               <>
                 {shuffleResult.items.length === 0 ? (

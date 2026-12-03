@@ -222,7 +222,7 @@ export function DataAndSecurityTools({ slug, onNavigate }: DataSecurityProps) {
                   type="button"
                   onClick={() =>
                     downloadTextFile(
-                      `randkit-${slug}.csv`,
+                      `randomkit-${slug}.csv`,
                       toCsv(['Index', 'Name'], generatedNames.map((n, i) => [String(i + 1), n])),
                       'text/csv;charset=utf-8',
                     )
@@ -398,6 +398,9 @@ export function DataAndSecurityTools({ slug, onNavigate }: DataSecurityProps) {
                     </select>
                   </div>
                 </div>
+                <p className="text-xs text-gray-500 leading-relaxed">
+                  Words are drawn from an original RandomKit list of {PASSPHRASE_WORDS.length} English words, not the EFF Diceware list. The phrase stays in this browser.
+                </p>
                 <button
                   type="button"
                   onClick={runPassphrase}
@@ -414,16 +417,17 @@ export function DataAndSecurityTools({ slug, onNavigate }: DataSecurityProps) {
             <div className="text-xs text-gray-500">
               {pwTab === 'password'
                 ? `${pwResult.strengthLabel} · ${pwResult.entropyBits} bits of Shannon entropy`
-                : `Memorable Diceware-style passphrase · ${phraseEntropy} bits of entropy`}
+                : `Passphrase from an original ${PASSPHRASE_WORDS.length}-word list · ${phraseEntropy} bits of entropy`}
             </div>
             <div
               data-testid="password-output"
+              aria-live="polite"
               className="mt-3 p-4 rounded-lg border border-gray-200 bg-white font-mono text-lg sm:text-xl font-semibold text-gray-900 break-all"
             >
               {pwTab === 'password' ? pwResult.value : phraseResult}
             </div>
             <div className="mt-4 flex items-center justify-between gap-3">
-              <span className="text-xs text-gray-500">Generated 100% locally via window.crypto</span>
+              <span className="text-xs text-gray-500">Created in this browser. Not uploaded.</span>
               <button
                 type="button"
                 onClick={() => handleCopy(pwTab === 'password' ? pwResult.value : phraseResult)}

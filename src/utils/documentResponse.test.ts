@@ -1,0 +1,231 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PASSPHRASE_WORDS } from '../data/datasets.ts';
+import {
+  INDEXABLE_PATHS,
+  PASSPHRASE_WORD_COUNT,
+  canonicalRedirectTarget,
+} from '../data/publicPages.ts';
+import {
+  buildLlmsTxt,
+  buildRobotsTxt,
+  buildSitemapXml,
+  getDocumentModel,
+  renderHtmlDocument,
+  resolvePublicOrigin,
+} from './documentResponse.ts';
+import worker from '../../worker.ts';
+
+const template = `<!doctype html>
+<html lang="en">
+  <head>
+    <title>Placeholder</title>
+    <meta name="description" content="Placeholder" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Placeholder" />
+    <meta property="og:title" content="Placeholder" />
+    <meta property="og:description" content="Placeholder" />
+    <meta name="twitter:title" content="Placeholder" />
+    <meta name="twitter:description" content="Placeholder" />
+    <!--SSR_CANONICAL-->
+    <!--SSR_JSONLD-->
+  </head>
+  <body>
+    <div id="root"><!--SSR_BODY--></div>
+  </body>
+</html>`;
+
+const origin = 'https://preview.example.workers.dev';
+
+function collectContentStrings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === 'string') {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) collectContentStrings(item, out);
+    return out;
+  }
+  if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      if (key === '@context' || key === '@type' || key === '@id') continue;
+      collectContentStrings(child, out);
+    }
+  }
+  return out;
+}
+
+test('public origin follows the request unless a real absolute origin is configured', () => {
+  assert.equal(resolvePublicOrigin('https://preview.example.workers.dev', undefined), origin);
+  assert.equal(resolvePublicOrigin('https://preview.example.workers.dev', 'not a url'), origin);
+  assert.equal(resolvePublicOrigin('https://preview.example.workers.dev', 'randomkit.pro'), origin);
+  assert.equal(
+    resolvePublicOrigin('https://preview.example.workers.dev', 'https://configured.example/path'),
+    'https://configured.example',
+  );
+});
+
+test('aliases redirect to one methods URL and trailing slashes collapse', () => {
+  assert.equal(canonicalRedirectTarget('/seo-geo'), '/methods');
+  assert.equal(canonicalRedirectTarget('/fairness/'), '/methods');
+  assert.equal(canonicalRedirectTarget('/about/?ref=1'), '/about?ref=1');
+  assert.equal(canonicalRedirectTarget('/methods'), null);
+  assert.equal(canonicalRedirectTarget('/'), null);
+});
+
+test('sitemap lists only the approved public URLs', () => {
+  const sitemap = buildSitemapXml(origin);
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(
+    locs,
+    INDEXABLE_PATHS.map((path) => `${origin}${path}`),
+  );
+  assert.equal(sitemap.includes('test-credit-cards'), false);
+  assert.equal(sitemap.includes('/seo-geo'), false);
+  assert.equal(sitemap.includes('boggle'), false);
+  assert.equal(sitemap.includes('randomkit.pro'), false);
+  assert.equal(locs.length, 13);
+});
+
+test('robots and llms.txt match the public pages', () => {
+  const robots = buildRobotsTxt(origin);
+  assert.match(robots, /User-agent: \*/);
+  assert.match(robots, /Allow: \//);
+  assert.match(robots, new RegExp(`Sitemap: ${origin}/sitemap.xml`));
+
+  const llms = buildLlmsTxt(origin);
+  assert.match(llms, /^# RandomKit/m);
+  assert.equal(/randomlists/i.test(llms), false);
+  assert.equal(llms.includes('test-credit-cards'), false);
+  assert.equal(llms.includes('All 40'), false);
+  assert.ok(llms.includes(`${origin}/methods`));
+  assert.ok(llms.includes(`${origin}/privacy`));
+});
+
+test('every indexable URL has unique crawlable copy and matching JSON-LD', () => {
+  const h1s = new Set<string>();
+  for (const path of INDEXABLE_PATHS) {
+    const rendered = renderHtmlDocument(template, path, origin);
+    const model = getDocumentModel(path, origin);
+    assert.equal(rendered.status, 200, path);
+    assert.equal(model.indexable, true, path);
+    assert.equal(model.canonicalUrl, `${origin}${path}`, path);
+    const h1 = rendered.html.match(/<h1>([^<]+)<\/h1>/)?.[1];
+    assert.ok(h1, path);
+    assert.equal(h1s.has(h1), false, h1);
+    h1s.add(h1);
+    assert.ok(rendered.html.includes(model.description), path);
+    assert.match(rendered.html, /rel="canonical"/);
+    assert.equal(rendered.html.includes('SearchAction'), false);
+    assert.equal(rendered.html.includes('AggregateRating'), false);
+    assert.equal(/randomlists/i.test(rendered.html), false, path);
+    assert.equal(/engineered for google/i.test(rendered.html), false, path);
+
+    const json = JSON.stringify(model.jsonLd);
+    assert.equal(json.includes('SearchAction'), false);
+    assert.equal(json.includes('AggregateRating'), false);
+    for (const text of collectContentStrings(model.jsonLd)) {
+      if (text.startsWith(origin)) {
+        const urlPath = text.slice(origin.length) || '/';
+        assert.ok(
+          rendered.html.includes(`href="${urlPath}"`) || urlPath === path,
+          `${path} json-ld url ${text} is not visible`,
+        );
+        continue;
+      }
+      if (text === 'en' || text === 'Web') continue;
+      assert.ok(rendered.html.includes(text), `${path} json-ld text is not in the HTML: ${text}`);
+    }
+  }
+  assert.equal(h1s.size, INDEXABLE_PATHS.length);
+});
+
+test('password copy cites the real original word-list length', () => {
+  assert.equal(PASSPHRASE_WORDS.length, PASSPHRASE_WORD_COUNT);
+  assert.equal(new Set(PASSPHRASE_WORDS).size, PASSPHRASE_WORDS.length);
+  const rendered = renderHtmlDocument(template, '/generators/password-generator', origin);
+  assert.ok(rendered.html.includes(String(PASSPHRASE_WORD_COUNT)));
+  assert.match(rendered.html, /not the EFF Diceware wordlist/i);
+});
+
+test('unknown routes are 404 and do not canonicalize to the homepage', () => {
+  for (const path of ['/not-a-page', '/generators/not-a-real-tool', '/seo-geo-old']) {
+    const rendered = renderHtmlDocument(template, path, origin);
+    const model = getDocumentModel(path, origin);
+    assert.equal(rendered.status, 404, path);
+    assert.equal(model.canonicalUrl, null, path);
+    assert.equal(rendered.html.includes('rel="canonical"'), false, path);
+    assert.match(rendered.html, /<h1>Page not found<\/h1>/);
+    assert.match(rendered.html, /noindex/);
+    assert.equal(rendered.html.includes('Fair random draws you can replay'), false);
+  }
+});
+
+test('unlisted utilities stay out of the sitemap and are not indexed', () => {
+  const rendered = renderHtmlDocument(template, '/generators/test-credit-cards', origin);
+  const model = getDocumentModel('/generators/test-credit-cards', origin);
+  assert.equal(rendered.status, 200);
+  assert.equal(model.indexable, false);
+  assert.match(rendered.html, /noindex/);
+  assert.match(rendered.html, /<h1>/);
+  assert.equal(buildSitemapXml(origin).includes('test-credit-cards'), false);
+  const terms = renderHtmlDocument(template, '/terms', origin);
+  assert.equal(terms.status, 200);
+  assert.match(terms.html, /<h1>Terms<\/h1>/);
+  assert.match(terms.html, /noindex/);
+});
+
+test('worker serves origin-based HTML, redirects aliases, and 404s unknown paths', async () => {
+  const indexHtml = fs.readFileSync(
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../index.html'),
+    'utf8',
+  );
+  const env = {
+    ASSETS: {
+      async fetch(request: Request | string) {
+        const url = typeof request === 'string' ? request : request.url;
+        if (url.endsWith('/index.html')) {
+          return new Response(indexHtml, { status: 200, headers: { 'Content-Type': 'text/html' } });
+        }
+        return new Response('missing asset', { status: 404 });
+      },
+    },
+  };
+
+  const about = await worker.fetch(new Request('https://preview.example.workers.dev/about'), env);
+  assert.equal(about.status, 200);
+  const aboutHtml = await about.text();
+  assert.match(aboutHtml, /<h1>About RandomKit<\/h1>/);
+  assert.match(aboutHtml, /rel="canonical" href="https:\/\/preview\.example\.workers\.dev\/about"/);
+  assert.equal(aboutHtml.includes('randomkit.pro'), false);
+
+  const missing = await worker.fetch(new Request('https://preview.example.workers.dev/nope'), env);
+  assert.equal(missing.status, 404);
+  const missingHtml = await missing.text();
+  assert.match(missingHtml, /<h1>Page not found<\/h1>/);
+  assert.equal(missingHtml.includes('rel="canonical"'), false);
+
+  const cards = await worker.fetch(
+    new Request('https://preview.example.workers.dev/generators/test-credit-cards'),
+    env,
+  );
+  assert.equal(cards.status, 200);
+  assert.match(cards.headers.get('X-Robots-Tag') ?? '', /noindex/);
+
+  const alias = await worker.fetch(new Request('https://preview.example.workers.dev/seo-geo'), env);
+  assert.equal(alias.status, 301);
+  assert.equal(alias.headers.get('location'), 'https://preview.example.workers.dev/methods');
+
+  const sitemap = await worker.fetch(new Request('https://preview.example.workers.dev/sitemap.xml'), env);
+  assert.equal(sitemap.status, 200);
+  const xml = await sitemap.text();
+  assert.equal(xml.includes('https://preview.example.workers.dev/methods'), true);
+  assert.equal(xml.includes('test-credit-cards'), false);
+
+  const asset = await worker.fetch(new Request('https://preview.example.workers.dev/assets/app.js'), env);
+  assert.equal(asset.status, 404);
+});
