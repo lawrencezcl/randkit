@@ -11,7 +11,7 @@ export interface FaqItem {
   answer: string;
 }
 
-export type GeneratorKind = 'dataset' | 'list' | 'number-game' | 'devdata' | 'custom-data';
+export type GeneratorKind = 'dataset' | 'list' | 'number-game' | 'devdata' | 'custom-data' | 'giveaway';
 
 export interface GeneratorMeta {
   slug: string;
@@ -127,7 +127,37 @@ export const GENERATORS: GeneratorMeta[] = [
       },
     ],
     useCases: ['Giveaway & raffle winner selection', 'Classroom cold-calling order', 'Sprint backlog triage'],
-    relatedSlugs: ['team-generator', 'secret-santa', 'pair-generator', 'draft-order'],
+    relatedSlugs: ['giveaway-draw', 'team-generator', 'secret-santa', 'pair-generator', 'draft-order'],
+  },
+  {
+    slug: 'giveaway-draw',
+    name: 'Verifiable giveaway draw',
+    shortName: 'Giveaway draw',
+    category: 'lists',
+    categoryLabel: 'Lists & Teams',
+    kind: 'giveaway',
+    seoTitle: 'Verifiable giveaway draw — lock a list, pick winners, share a proof | RandomKit',
+    metaDescription:
+      'Paste or upload a list, lock a digest, then draw winners and runners-up. Replay the result with the seed and the same list. RandomKit does not upload your entries.',
+    h1: 'Verifiable giveaway draw',
+    tagline: 'Lock a digest, draw winners and runners-up, then share a replayable proof.',
+    answerFirstSummary:
+      'The giveaway draw freezes a SHA-256 digest of the list before it picks winners and runners-up. A fresh seed comes from Web Crypto, and the shuffle uses FNV-1a, Mulberry32, and Fisher-Yates. Replay checks the digest and the seed. A short seed can be brute-forced, and a digest published after the draw does not prove it was un-tried.',
+    algorithmNote: 'SHA-256 list digest · Web Crypto seed · FNV-1a · Mulberry32 · Fisher-Yates',
+    howToSteps: [
+      'Paste one name per line or a UTF-8 CSV file. The file is read locally and is not uploaded.',
+      'Set winner and runner-up counts, then lock the digest.',
+      'Draw, then copy a proof link or download a proof file that leaves out the full list unless you opt in.',
+    ],
+    faqs: [
+      {
+        question: 'What does a matching replay prove?',
+        answer:
+          'It proves that this seed and this locked list produce these results. It does not prove the digest was published first, and Mulberry32 can be brute-forced.',
+      },
+    ],
+    useCases: ['Published giveaway draws', 'Raffle replay checks', 'Classroom prize order'],
+    relatedSlugs: ['list-randomizer', 'team-generator', 'random-numbers'],
   },
   {
     slug: 'team-generator',

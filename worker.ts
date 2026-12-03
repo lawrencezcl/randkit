@@ -71,7 +71,7 @@ export default {
       'Cache-Control': rendered.status === 200 ? 'public, max-age=300' : 'no-store',
     });
     if (!rendered.indexable) {
-      headers.set('X-Robots-Tag', 'noindex, follow');
+      headers.set('X-Robots-Tag', rendered.robots);
     }
 
     return new Response(rendered.html, {

@@ -13,8 +13,10 @@ export default function App() {
     typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/',
   );
 
-  const pathname = currentUrl.split('?')[0].replace(/\/+$/, '') || '/';
-  useDocumentSeo(pathname);
+  const queryIndex = currentUrl.indexOf('?');
+  const pathname = (queryIndex === -1 ? currentUrl : currentUrl.slice(0, queryIndex)).replace(/\/+$/, '') || '/';
+  const search = queryIndex === -1 ? '' : currentUrl.slice(queryIndex);
+  useDocumentSeo(currentUrl);
 
   useEffect(() => {
     const onPopState = () => {
@@ -50,7 +52,7 @@ export default function App() {
     content = <HomePage onNavigate={navigate} />;
   } else if (route.page.kind === 'tool') {
     const slug = route.page.path.replace('/generators/', '');
-    content = <GeneratorWorkspace slug={slug} page={route.page} onNavigate={navigate} />;
+    content = <GeneratorWorkspace slug={slug} page={route.page} search={search} onNavigate={navigate} />;
   } else {
     content = <PublicProse page={route.page} onNavigate={navigate} />;
   }

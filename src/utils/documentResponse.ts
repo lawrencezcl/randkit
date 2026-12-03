@@ -7,6 +7,7 @@ import {
   SITE_NAME,
   type PublicPage,
   classifyPath,
+  isGiveawayProofDocument,
   normalizePath,
 } from '../data/publicPages.ts';
 
@@ -26,6 +27,7 @@ export interface DocumentModel {
 export interface RenderedDocument {
   status: 200 | 404;
   indexable: boolean;
+  robots: string;
   html: string;
 }
 
@@ -229,7 +231,7 @@ function chrome(currentPath: string, main: string): string {
   ])}</nav></footer></div>`;
 }
 
-function renderPublicBody(page: PublicPage): string {
+function renderPublicBody(page: PublicPage, preface = ''): string {
   const crumb =
     page.path === '/'
       ? ''
@@ -241,7 +243,7 @@ function renderPublicBody(page: PublicPage): string {
         ? '<p>Opening a tool loads its controls, which need JavaScript. You can still read what each tool does and follow the links.</p>'
         : '';
   const tools = page.path === '/' ? toolDirectory() : '';
-  const main = `${crumb}<h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.lead)}</p><p>${escapeHtml(page.summary)}</p>${jsNote}${tools}${sectionList(page.stepsTitle, page.steps)}${sectionList(page.limitsTitle, page.limits)}${faqSection(page)}${relatedSection(page)}`;
+  const main = `${crumb}<h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.lead)}</p><p>${escapeHtml(page.summary)}</p>${preface}${jsNote}${tools}${sectionList(page.stepsTitle, page.steps)}${sectionList(page.limitsTitle, page.limits)}${faqSection(page)}${relatedSection(page)}`;
   return chrome(page.path, main);
 }
 
@@ -257,6 +259,30 @@ function renderNotFoundBody(): string {
 }
 
 export function getDocumentModel(requestPath: string, origin: string): DocumentModel {
+  if (isGiveawayProofDocument(requestPath)) {
+    const page = INDEXABLE_PAGES.find((item) => item.path === '/generators/giveaway-draw');
+    const canonicalPath = '/generators/giveaway-draw';
+    const title = page?.title ?? 'Verifiable giveaway draw | RandomKit';
+    const description = page?.lead ?? 'Replay a giveaway proof in the browser.';
+    return {
+      status: 200,
+      indexable: false,
+      robots: 'noindex, nofollow',
+      title,
+      description,
+      canonicalPath,
+      canonicalUrl: absolute(origin, canonicalPath),
+      ogType: 'website',
+      jsonLd: null,
+      bodyHtml: page
+        ? renderPublicBody(
+            page,
+            '<p>This address replays a giveaway proof. It is not a separate article, and it is not listed in the sitemap.</p>',
+          )
+        : renderNotFoundBody(),
+    };
+  }
+
   const path = normalizePath(requestPath);
   const route = classifyPath(path);
 
@@ -404,7 +430,7 @@ export function renderHtmlDocument(
     out = out.replace('<div id="root">', `<div id="root">${model.bodyHtml}`);
   }
 
-  return { status: model.status, indexable: model.indexable, html: out };
+  return { status: model.status, indexable: model.indexable, robots: model.robots, html: out };
 }
 
 /** @deprecated Use renderHtmlDocument so callers can read the HTTP status. */
@@ -445,13 +471,15 @@ export function buildLlmsTxt(origin: string): string {
 
 > ${SITE_NAME} is an English-language set of browser tools for random draws you can replay with a seed. Fresh draws use Web Crypto. Lists and passwords stay in the browser.
 
-The public pages are the homepage, nine tools, a methods page, an about page, and a privacy policy. Canonical URLs use the host that served the page unless a public origin is configured for a host that is actually in use.
+The public pages are the homepage, ten tools, a methods page, an about page, and a privacy policy. Canonical URLs use the host that served the page unless a public origin is configured for a host that is actually in use.
 
 ## Public pages
 ${lines}
 
 ## Algorithms
 Fresh integers use rejection sampling over crypto.getRandomValues. Shuffles use Fisher-Yates. A ?seed= link replays a result with FNV-1a and Mulberry32. Seeded replay is deterministic. It is not a new cryptographic draw, and a seed chosen after seeing the result does not prove the draw was committed in advance.
+
+A giveaway draw first locks a SHA-256 digest of a canonical JSON list, then draws with the same Fisher-Yates path. The proof link omits the full list. Mulberry32 has a 32-bit state and a short seed can be brute-forced. See the methods page. Verified against the implementation on ${CONTENT_REVISION}.
 
 ## Privacy
 The application does not upload list text or passwords, does not set its own cookies, and does not use localStorage. See ${origin}/privacy.
