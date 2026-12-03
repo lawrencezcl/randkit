@@ -199,7 +199,8 @@ test('Dev & QA mock generators produce Luhn-valid cards, valid IPs, MACs, emails
 });
 
 test('generator catalog still contains the existing utilities', () => {
-  assert.equal(GENERATORS.length, 41);
+  assert.equal(GENERATORS.length, 42);
+  assert.ok(GENERATORS.some((generator) => generator.slug === 'test-address'));
   assert.ok(GENERATORS.some((generator) => generator.slug === 'list-randomizer'));
   assert.ok(GENERATORS.some((generator) => generator.slug === 'giveaway-draw'));
   assert.ok(GENERATORS.some((generator) => generator.slug === 'test-credit-cards'));

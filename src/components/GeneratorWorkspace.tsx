@@ -8,6 +8,7 @@ import { ListAndTeamTools } from './tools/ListAndTeamTools';
 import { NumberAndGameTools } from './tools/NumberAndGameTools';
 import { DataAndSecurityTools } from './tools/DataAndSecurityTools';
 import { GiveawayDrawTool } from './tools/GiveawayDrawTool';
+import { TestAddressTool } from './tools/TestAddressTool';
 
 interface GeneratorWorkspaceProps {
   slug: string;
@@ -71,6 +72,8 @@ export function GeneratorWorkspace({ slug, page, search = '', onNavigate }: Gene
           <DevMockDataTools slug={meta.slug} />
         ) : meta.kind === 'giveaway' ? (
           <GiveawayDrawTool search={search} onNavigate={onNavigate} />
+        ) : meta.kind === 'form-test' ? (
+          <TestAddressTool search={search} />
         ) : meta.kind === 'list' ? (
           <ListAndTeamTools slug={meta.slug} />
         ) : meta.kind === 'number-game' ? (
