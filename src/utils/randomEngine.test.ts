@@ -22,8 +22,7 @@ import {
   sampleDataset,
 } from './randomEngine';
 import { NOUNS_LIST, US_CA_CITIES } from '../data/datasets';
-import { getSeoForRoute, buildSitemapXml, buildLlmsTxt, GENERATORS } from '../data/seoCatalog';
-import { buildRobotsTxt, injectSeoIntoHtml } from './seoHtml';
+import { GENERATORS } from '../data/seoCatalog';
 
 test('shuffleList preserves elements, trims empty lines, and reproduces identically with seed', () => {
   const input = ['Alpha', '  Beta  ', '', 'Gamma', 'Delta', 'Beta'];
@@ -199,33 +198,6 @@ test('Dev & QA mock generators produce Luhn-valid cards, valid IPs, MACs, emails
   assert.ok(addrs[0].street.length > 4);
 });
 
-test('SEO catalog produces valid JSON-LD, sitemap, and llms.txt for all 40 generators', () => {
+test('generator catalog still contains the existing utilities', () => {
   assert.equal(GENERATORS.length, 40);
-  const homeSeo = getSeoForRoute('/', 'https://randkit.app');
-  assert.equal(homeSeo.canonicalPath, '/');
-  assert.ok(Array.isArray(homeSeo.jsonLd['@graph']));
-
-  const santaSeo = getSeoForRoute('/generators/secret-santa', 'https://randkit.app');
-  assert.equal(santaSeo.canonicalPath, '/generators/secret-santa');
-  assert.ok(santaSeo.title.includes('Secret Santa'));
-
-  const sitemap = buildSitemapXml('https://randkit.app');
-  assert.ok(sitemap.includes('https://randkit.app/generators/boggle-board'));
-  assert.ok(sitemap.includes('https://randkit.app/generators/test-credit-cards'));
-  assert.ok(sitemap.includes('https://randkit.app/seo-geo'));
-
-  const llms = buildLlmsTxt('https://randkit.app');
-  assert.ok(llms.includes('# RandKit'));
-  assert.ok(llms.includes('All 40 Generators'));
-});
-
-test('SSR SEO HTML injector and robots.txt helper render route-specific canonical tags and JSON-LD', () => {
-  const sampleHtml = '<head><title>X</title><meta name="description" content="Y" /><meta property="og:type" content="website" /><meta property="og:title" content="X" /><meta property="og:description" content="Y" /><meta name="twitter:title" content="X" /><meta name="twitter:description" content="Y" /><!--SSR_CANONICAL--><!--SSR_JSONLD--></head>';
-  const out = injectSeoIntoHtml(sampleHtml, '/generators/pictionary-words', 'https://randkit.workers.dev');
-  assert.ok(out.includes('<link rel="canonical" href="https://randkit.workers.dev/generators/pictionary-words" />'));
-  assert.ok(out.includes('application/ld+json'));
-  assert.ok(out.includes('Pictionary'));
-  const robots = buildRobotsTxt('https://randkit.workers.dev');
-  assert.ok(robots.includes('PerplexityBot'));
-  assert.ok(robots.includes('Sitemap: https://randkit.workers.dev/sitemap.xml'));
 });

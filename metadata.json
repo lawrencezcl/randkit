@@ -1,6 +1,6 @@
 {
-  "name": "RandKit",
-  "description": "Cryptographically fair random list generators, team splitters, number & dice tools, and decision utilities engineered for Google SEO and Generative Engine Optimization (GEO).",
+  "name": "RandomKit",
+  "description": "Browser tools for fair list shuffles, teams, dice, decisions, and passwords. Fresh draws use Web Crypto, and a seed link can replay the same result.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

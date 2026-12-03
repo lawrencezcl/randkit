@@ -504,7 +504,7 @@ export function NumberAndGameTools({ slug }: NumberGameProps) {
             </div>
 
             <p className="text-xs text-gray-500">
-              Modeled on 25 official 6-sided Big Boggle dice (including Qu) for authentic vowel and consonant density.
+              Rolls 25 six-sided letter dice, including a Qu face. Not affiliated with a board-game publisher.
             </p>
           </div>
 
@@ -547,6 +547,7 @@ export function NumberAndGameTools({ slug }: NumberGameProps) {
                   type="button"
                   role="tab"
                   aria-selected={decisionMode === tab.id}
+                  aria-controls="decision-result"
                   onClick={() => {
                     setDecisionMode(tab.id);
                     if (tab.id === 'coin') setDecisionOutput('Heads');
@@ -593,8 +594,12 @@ export function NumberAndGameTools({ slug }: NumberGameProps) {
             )}
           </div>
 
-          <div className="lg:col-span-7 rounded-lg border border-gray-200 bg-[#FAFAFA] p-8 flex flex-col items-center justify-center text-center">
-            <span className="text-xs text-gray-500">Unbiased CSPRNG Decision</span>
+          <div
+            id="decision-result"
+            aria-live="polite"
+            className="lg:col-span-7 rounded-lg border border-gray-200 bg-[#FAFAFA] p-8 flex flex-col items-center justify-center text-center"
+          >
+            <span className="text-xs text-gray-500">Decision</span>
             <p data-testid="decision-output" className="mt-2 font-display text-3xl sm:text-4xl font-bold text-gray-900">
               {decisionOutput}
             </p>

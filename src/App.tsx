@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { QuickSandbox } from './components/QuickSandbox';
-import { GeneratorDirectory } from './components/GeneratorDirectory';
+import { HomePage } from './components/HomePage';
+import { NotFoundPage } from './components/NotFoundPage';
+import { PublicProse } from './components/PublicProse';
 import { GeneratorWorkspace } from './components/GeneratorWorkspace';
-import { SeoGeoPage } from './components/SeoGeoPage';
+import { canonicalRedirectTarget, classifyPath } from './data/publicPages';
 import { useDocumentSeo } from './utils/useDocumentSeo';
 
 export default function App() {
@@ -23,6 +24,13 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  useEffect(() => {
+    const target = canonicalRedirectTarget(currentUrl);
+    if (!target || typeof window === 'undefined') return;
+    window.history.replaceState({}, '', target);
+    setCurrentUrl(target);
+  }, [currentUrl]);
+
   const navigate = useCallback((targetPath: string) => {
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', targetPath);
@@ -31,40 +39,34 @@ export default function App() {
     setCurrentUrl(targetPath);
   }, []);
 
-  const genMatch = pathname.match(/^\/generators\/([a-z0-9-]+)$/);
+  const route = classifyPath(pathname);
+
+  let content: React.ReactNode;
+  if (route.type === 'not-found') {
+    content = <NotFoundPage onNavigate={navigate} />;
+  } else if (route.type === 'unlisted') {
+    content = <GeneratorWorkspace slug={route.slug} onNavigate={navigate} />;
+  } else if (route.page.kind === 'home') {
+    content = <HomePage onNavigate={navigate} />;
+  } else if (route.page.kind === 'tool') {
+    const slug = route.page.path.replace('/generators/', '');
+    content = <GeneratorWorkspace slug={slug} page={route.page} onNavigate={navigate} />;
+  } else {
+    content = <PublicProse page={route.page} onNavigate={navigate} />;
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#111827]">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:shadow"
+      >
+        Skip to content
+      </a>
       <Header currentPath={pathname} onNavigate={navigate} />
-
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-12">
-        {pathname === '/seo-geo' ? (
-          <SeoGeoPage onNavigate={navigate} />
-        ) : genMatch ? (
-          <GeneratorWorkspace slug={genMatch[1]} onNavigate={navigate} />
-        ) : (
-          <div className="space-y-16">
-            <section aria-labelledby="hero-heading" className="space-y-6">
-              <div className="max-w-3xl space-y-3">
-                <h1
-                  id="hero-heading"
-                  className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-gray-900 [text-wrap:balance]"
-                >
-                  Fair Random Lists, Teams, and Decisions Without the Clutter
-                </h1>
-                <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-                  Shuffle custom lists, split balanced groups, roll tabletop dice, and generate numbers or passwords locally in your browser using Web Crypto randomness and verifiable seeds.
-                </p>
-              </div>
-
-              <QuickSandbox onNavigate={navigate} />
-            </section>
-
-            <GeneratorDirectory onNavigate={navigate} />
-          </div>
-        )}
+      <main id="main" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        {content}
       </main>
-
       <Footer onNavigate={navigate} />
     </div>
   );

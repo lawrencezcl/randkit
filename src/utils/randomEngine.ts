@@ -441,7 +441,8 @@ export function rollDicePool(
   };
 }
 
-const BIG_BOGGLE_DICE = [
+// Balanced 5×5 letter dice, including a Qu face. Not a claim of affiliation with a board-game publisher.
+const LETTER_DICE_5X5 = [
   'AAAFRS', 'AAEEEE', 'AAFIRS', 'ADENNN', 'AEEEEM',
   'AEEGMU', 'AEGMNN', 'AFIRSY', 'BJKQXZ', 'CCNSTW',
   'CEIILT', 'CEILPT', 'CEIPST', 'DDLNOR', 'DHHLOR',
@@ -452,7 +453,7 @@ const BIG_BOGGLE_DICE = [
 export function generateBoggleBoard(seed?: string): { cells: string[]; seedUsed: string } {
   const activeSeed = seed?.trim() || generateSeedCode();
   const rng = createRng(activeSeed);
-  const diceOrder = [...BIG_BOGGLE_DICE];
+  const diceOrder = [...LETTER_DICE_5X5];
 
   for (let i = diceOrder.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));

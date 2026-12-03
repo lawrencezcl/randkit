@@ -33,7 +33,7 @@ export interface GeneratorMeta {
 }
 
 export const CATEGORY_LABELS: Record<GeneratorCategory | 'all', string> = {
-  all: 'All 40 Generators',
+  all: 'All tools',
   lists: 'Lists & Teams',
   words: 'Words & Games',
   names: 'Names & Places',
@@ -78,7 +78,7 @@ function makeDatasetGenerator(cfg: {
       {
         question: `How does the ${cfg.name} avoid duplicates?`,
         answer:
-          'By default, RandKit samples without replacement using an unbiased Fisher-Yates pass over the curated dataset. You can toggle Allow Duplicates in settings when drawing larger batches.',
+          'By default, RandomKit samples without replacement using an unbiased Fisher-Yates pass over the curated dataset. You can toggle Allow Duplicates in settings when drawing larger batches.',
       },
       {
         question: `Can I export ${cfg.shortName} results for spreadsheets or code?`,
@@ -101,13 +101,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'lists',
     categoryLabel: 'Lists & Teams',
     kind: 'list',
-    seoTitle: 'Custom List Randomizer — Unbiased CSPRNG Shuffler | RandKit',
+    seoTitle: 'Custom List Randomizer — Unbiased CSPRNG Shuffler | RandomKit',
     metaDescription:
       'Shuffle any custom list of names, tasks, or items with unbiased Fisher-Yates randomization, duplicate removal, and verifiable seed permalinks.',
     h1: 'Custom List Randomizer',
     tagline: 'Paste any list to shuffle order, pick winners, or export clean CSV results.',
     answerFirstSummary:
-      'RandKit’s Custom List Randomizer shuffles any line-separated list using the Fisher-Yates algorithm backed by Web Crypto CSPRNG (crypto.getRandomValues). Every permutation has an exact 1/n! probability, with optional duplicate filtering, top-N winner picking, and deterministic ?seed= verification links.',
+      'RandomKit’s Custom List Randomizer shuffles any line-separated list using the Fisher-Yates algorithm backed by Web Crypto CSPRNG (crypto.getRandomValues). Every permutation has an exact 1/n! probability, with optional duplicate filtering, top-N winner picking, and deterministic ?seed= verification links.',
     algorithmNote: 'Fisher-Yates Shuffle · Web Crypto CSPRNG or Mulberry32 Seeded Mode',
     howToSteps: [
       'Paste or type one item per line into the input box (names, tasks, raffle entries, or playlist tracks).',
@@ -136,7 +136,7 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'lists',
     categoryLabel: 'Lists & Teams',
     kind: 'list',
-    seoTitle: 'Random Team & Group Generator — Balanced Splits | RandKit',
+    seoTitle: 'Random Team & Group Generator — Balanced Splits | RandomKit',
     metaDescription:
       'Split any roster of names into balanced random teams by team count or group size, with optional team leader assignment and CSV export.',
     h1: 'Random Team & Group Generator',
@@ -171,13 +171,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'lists',
     categoryLabel: 'Lists & Teams',
     kind: 'list',
-    seoTitle: 'Random Pair & Matchup Generator — Fair 1-on-1 Pairing | RandKit',
+    seoTitle: 'Random Pair & Matchup Generator — Fair 1-on-1 Pairing | RandomKit',
     metaDescription:
       'Randomly match people or items into fair pairs for study partners, code reviews, or tournament brackets with odd-count handling.',
     h1: 'Random Pair & Match Generator',
     tagline: 'Create randomized 1-on-1 pairings with automatic odd-number handling.',
     answerFirstSummary:
-      'RandKit’s Pair Generator shuffles unique entries via Fisher-Yates and pairs consecutive items into unbiased 1-on-1 matchups. When the input list has an odd number of participants, you can choose between forming one group of three or assigning a fair bye slot.',
+      'RandomKit’s Pair Generator shuffles unique entries via Fisher-Yates and pairs consecutive items into unbiased 1-on-1 matchups. When the input list has an odd number of participants, you can choose between forming one group of three or assigning a fair bye slot.',
     algorithmNote: 'Unbiased Fisher-Yates · Configurable Odd-Count Grouping',
     howToSteps: [
       'List all participants or items one per line.',
@@ -201,13 +201,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'lists',
     categoryLabel: 'Lists & Teams',
     kind: 'list',
-    seoTitle: 'Secret Santa Generator — Zero Self-Matches & Derangement | RandKit',
+    seoTitle: 'Secret Santa Generator — Zero Self-Matches & Derangement | RandomKit',
     metaDescription:
       'Generate guaranteed conflict-free Secret Santa gift exchange assignments using a single shuffled cycle so nobody draws their own name.',
     h1: 'Secret Santa Generator',
     tagline: 'Assign gift givers and recipients in a single cycle—nobody ever draws themselves.',
     answerFirstSummary:
-      'RandKit’s Secret Santa Generator constructs a single Hamiltonian cycle over a Fisher-Yates shuffled participant list, mathematically guaranteeing a true derangement where no participant draws their own name and everyone gives and receives exactly one gift.',
+      'RandomKit’s Secret Santa Generator constructs a single Hamiltonian cycle over a Fisher-Yates shuffled participant list, mathematically guaranteeing a true derangement where no participant draws their own name and everyone gives and receives exactly one gift.',
     algorithmNote: 'Hamiltonian Cycle Derangement · Zero Self-Matches Guaranteed',
     howToSteps: [
       'Enter at least 2 unique participant names one per line.',
@@ -236,13 +236,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'lists',
     categoryLabel: 'Lists & Teams',
     kind: 'list',
-    seoTitle: 'Fantasy Draft Order Generator — Verifiable Snake Order | RandKit',
+    seoTitle: 'Fantasy Draft Order Generator — Verifiable Snake Order | RandomKit',
     metaDescription:
       'Generate a transparent, verifiable fantasy draft order with multi-round snake draft board and shareable audit seed for your league.',
     h1: 'Fantasy Draft Order Generator',
     tagline: 'Produce an auditable draft order and full snake-draft pick grid in one click.',
     answerFirstSummary:
-      'RandKit’s Fantasy Draft Order Generator establishes a cryptographically fair Round 1 draft sequence and automatically builds a multi-round snake or linear draft board. Every draw includes a deterministic verification seed so league members can confirm there were no re-rolls.',
+      'RandomKit’s Fantasy Draft Order Generator establishes a cryptographically fair Round 1 draft sequence and automatically builds a multi-round snake or linear draft board. Every draw includes a deterministic verification seed so league members can confirm there were no re-rolls.',
     algorithmNote: 'Fisher-Yates CSPRNG · Snake & Linear Multi-Round Board',
     howToSteps: [
       'Paste your league managers or team names one per line.',
@@ -267,12 +267,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Words',
     category: 'words',
     categoryLabel: 'Words & Games',
-    seoTitle: 'Random Word Generator — Instant CSPRNG English Words | RandKit',
+    seoTitle: 'Random Word Generator — Instant CSPRNG English Words | RandomKit',
     metaDescription:
       'Generate random English nouns, verbs, and adjectives instantly with concise definitions, quantity controls, and CSV/JSON export.',
     tagline: 'Instant English words with part-of-speech context, one-click Rerun, and CSV/JSON export.',
     answerFirstSummary:
-      'RandKit’s Random Word Generator immediately displays 12 unbiased English words drawn from a curated lexicon of nouns, verbs, and adjectives complete with definitions—built for creative writing sprints, vocabulary study, and word games.',
+      'RandomKit’s Random Word Generator immediately displays 12 unbiased English words drawn from a curated lexicon of nouns, verbs, and adjectives complete with definitions—built for creative writing sprints, vocabulary study, and word games.',
     useCases: ['Creative writing prompts', 'Vocabulary & GRE drills', 'Product & project codenames'],
     relatedSlugs: ['random-nouns', 'random-verbs', 'random-adjectives', 'random-adverbs', 'pictionary-words', 'spanish-words'],
   }),
@@ -282,12 +282,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Nouns',
     category: 'words',
     categoryLabel: 'Words & Games',
-    seoTitle: 'Random Noun Generator — Concrete & Abstract Nouns | RandKit',
+    seoTitle: 'Random Noun Generator — Concrete & Abstract Nouns | RandomKit',
     metaDescription:
       'Generate random English nouns immediately with meanings, quantity controls, and one-click Rerun for writing, ESL, and games.',
     tagline: 'Curated concrete and conceptual nouns drawn instantly without repeats.',
     answerFirstSummary:
-      'RandKit’s Random Noun Generator samples crisp, high-imageability English nouns on page load without duplicates, pairing each noun with a concise meaning for writers, teachers, and naming workshops.',
+      'RandomKit’s Random Noun Generator samples crisp, high-imageability English nouns on page load without duplicates, pairing each noun with a concise meaning for writers, teachers, and naming workshops.',
     useCases: ['Storytelling object prompts', 'ESL classroom grammar', 'Brainstorming nouns'],
     relatedSlugs: ['random-words', 'random-verbs', 'random-adjectives', 'compound-words', 'random-things'],
   }),
@@ -297,12 +297,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Verbs',
     category: 'words',
     categoryLabel: 'Words & Games',
-    seoTitle: 'Random Verb Generator — Action & Descriptive Verbs | RandKit',
+    seoTitle: 'Random Verb Generator — Action & Descriptive Verbs | RandomKit',
     metaDescription:
       'Generate random English action verbs instantly with definitions for writing exercises, charades, and classroom practice.',
     tagline: 'Dynamic English action verbs with definitions and instant reruns.',
     answerFirstSummary:
-      'RandKit’s Random Verb Generator draws vivid English action verbs immediately upon load using unbiased Fisher-Yates sampling, helping writers, teachers, and improv players spark immediate motion in scenes.',
+      'RandomKit’s Random Verb Generator draws vivid English action verbs immediately upon load using unbiased Fisher-Yates sampling, helping writers, teachers, and improv players spark immediate motion in scenes.',
     useCases: ['Action-oriented writing drills', 'Improv & drama warmups', 'ESL verb conjugation'],
     relatedSlugs: ['random-words', 'random-nouns', 'random-adjectives', 'random-adverbs', 'charades-words'],
   }),
@@ -312,12 +312,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Adjectives',
     category: 'words',
     categoryLabel: 'Words & Games',
-    seoTitle: 'Random Adjective Generator — Sensory & Descriptive Words | RandKit',
+    seoTitle: 'Random Adjective Generator — Sensory & Descriptive Words | RandomKit',
     metaDescription:
       'Generate random descriptive English adjectives instantly with meanings for character traits, branding, and creative writing.',
     tagline: 'Sensory and descriptive adjectives sampled cleanly on demand.',
     answerFirstSummary:
-      'RandKit’s Random Adjective Generator surfaces tactile, sensory, and character-defining English adjectives immediately on load so writers and designers can pair vivid modifiers with nouns or characters.',
+      'RandomKit’s Random Adjective Generator surfaces tactile, sensory, and character-defining English adjectives immediately on load so writers and designers can pair vivid modifiers with nouns or characters.',
     useCases: ['Character trait generation', 'Brand tone exploration', 'Poetry & prose imagery'],
     relatedSlugs: ['random-words', 'random-nouns', 'random-verbs', 'random-adverbs', 'random-colors'],
   }),
@@ -327,12 +327,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Adverbs',
     category: 'words',
     categoryLabel: 'Words & Games',
-    seoTitle: 'Random Adverb Generator — Manner & Pace Modifiers | RandKit',
+    seoTitle: 'Random Adverb Generator — Manner & Pace Modifiers | RandomKit',
     metaDescription:
       'Generate random English adverbs instantly with meanings for grammar exercises, improv acting, and descriptive writing.',
     tagline: 'English adverbs of manner and pace generated immediately with meanings.',
     answerFirstSummary:
-      'RandKit’s Random Adverb Generator draws expressive English adverbs such as candidly, methodically, and briskly on load—ideal for ESL sentence building and improv scene direction.',
+      'RandomKit’s Random Adverb Generator draws expressive English adverbs such as candidly, methodically, and briskly on load—ideal for ESL sentence building and improv scene direction.',
     useCases: ['Improv adverb games', 'Grammar & sentence drills', 'Dialogue stage directions'],
     relatedSlugs: ['random-words', 'random-verbs', 'random-adjectives', 'charades-words'],
   }),
@@ -342,12 +342,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Spanish Words',
     category: 'words',
     categoryLabel: 'Words & Games',
-    seoTitle: 'Random Spanish Word Generator with English Translations | RandKit',
+    seoTitle: 'Random Spanish Word Generator with English Translations | RandomKit',
     metaDescription:
       'Practice Spanish vocabulary with instant random Spanish nouns, verbs, and adjectives paired with accurate English translations.',
     tagline: 'Spanish vocabulary flashcards paired with English translations.',
     answerFirstSummary:
-      'RandKit’s Spanish Word Generator displays randomized Spanish nouns, infinitive verbs, and descriptors alongside their English translations, letting learners drill recall without repetitive flashcard order.',
+      'RandomKit’s Spanish Word Generator displays randomized Spanish nouns, infinitive verbs, and descriptors alongside their English translations, letting learners drill recall without repetitive flashcard order.',
     useCases: ['Daily Spanish vocab drills', 'Language classroom warmups', 'Flashcard testing'],
     relatedSlugs: ['random-words', 'random-nouns', 'random-verbs', 'random-countries'],
   }),
@@ -357,12 +357,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Pictionary',
     category: 'words',
     categoryLabel: 'Words & Games',
-    seoTitle: 'Random Pictionary Word Generator — Easy, Medium & Hard | RandKit',
+    seoTitle: 'Random Pictionary Word Generator — Easy, Medium & Hard | RandomKit',
     metaDescription:
       'Draw instant Pictionary words tagged by difficulty (Easy, Medium, Hard) and category for family game night and parties.',
     tagline: 'Visual drawing prompts tagged by Easy, Medium, and Hard difficulty.',
     answerFirstSummary:
-      'RandKit’s Pictionary Word Generator provides instant, drawable objects, scenes, and actions labeled by difficulty tier (Easy, Medium, Hard) so game nights keep moving with zero repetition.',
+      'RandomKit’s Pictionary Word Generator provides instant, drawable objects, scenes, and actions labeled by difficulty tier (Easy, Medium, Hard) so game nights keep moving with zero repetition.',
     useCases: ['Family & party game nights', 'Remote team whiteboard games', 'Daily sketching warmups'],
     relatedSlugs: ['charades-words', 'boggle-board', 'random-things', 'random-animals'],
   }),
@@ -372,12 +372,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Charades',
     category: 'words',
     categoryLabel: 'Words & Games',
-    seoTitle: 'Random Charades Idea Generator — Actable Prompts | RandKit',
+    seoTitle: 'Random Charades Idea Generator — Actable Prompts | RandomKit',
     metaDescription:
       'Generate fun, actable charades prompts instantly for parties, classrooms, and family game nights with one-click Rerun.',
     tagline: 'Actable everyday scenarios and physical prompts ready for game night.',
     answerFirstSummary:
-      'RandKit’s Charades Generator outputs physical, actable scenarios immediately on load—carefully curated for unmistakable gestures rather than obscure proper nouns.',
+      'RandomKit’s Charades Generator outputs physical, actable scenarios immediately on load—carefully curated for unmistakable gestures rather than obscure proper nouns.',
     useCases: ['Party & holiday charades', 'Theater & improv practice', 'Youth group games'],
     relatedSlugs: ['pictionary-words', 'boggle-board', 'icebreaker-questions', 'random-verbs'],
   }),
@@ -387,12 +387,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Compound Words',
     category: 'words',
     categoryLabel: 'Words & Games',
-    seoTitle: 'Random Compound Word Generator — Split Root Breakdown | RandKit',
+    seoTitle: 'Random Compound Word Generator — Split Root Breakdown | RandomKit',
     metaDescription:
       'Generate closed compound English words with root-word breakdowns (e.g. light + house) for spelling, phonics, and word games.',
     tagline: 'Closed compound words shown with their constituent root words.',
     answerFirstSummary:
-      'RandKit’s Compound Word Generator samples closed English compound words (such as lighthouse, hourglass, and driftwood) alongside their constituent root pairs for elementary literacy and word puzzle creation.',
+      'RandomKit’s Compound Word Generator samples closed English compound words (such as lighthouse, hourglass, and driftwood) alongside their constituent root pairs for elementary literacy and word puzzle creation.',
     useCases: ['Phonics & spelling lessons', 'Word puzzle design', 'ESL vocabulary'],
     relatedSlugs: ['random-words', 'random-nouns', 'boggle-board', 'pictionary-words'],
   }),
@@ -402,12 +402,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Corporate Cliches',
     category: 'words',
     categoryLabel: 'Words & Games',
-    seoTitle: 'Random Corporate Cliche & Office Buzzword Generator | RandKit',
+    seoTitle: 'Random Corporate Cliche & Office Buzzword Generator | RandomKit',
     metaDescription:
       'Generate classic office buzzwords and corporate cliches for meeting bingo cards, satire writing, and team icebreakers.',
     tagline: 'Office jargon and meeting bingo classics categorized by context.',
     answerFirstSummary:
-      'RandKit’s Corporate Cliche Generator draws familiar workplace idioms like circle back offline and boil the ocean, categorized by meeting context for team bingo boards and satirical copywriting.',
+      'RandomKit’s Corporate Cliche Generator draws familiar workplace idioms like circle back offline and boil the ocean, categorized by meeting context for team bingo boards and satirical copywriting.',
     useCases: ['All-hands meeting bingo', 'Comedy & satire writing', 'Plain-English editing workshops'],
     relatedSlugs: ['icebreaker-questions', 'random-words', 'decision-maker'],
   }),
@@ -420,13 +420,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'names',
     categoryLabel: 'Names & Places',
     kind: 'custom-data',
-    seoTitle: 'Random Name Generator — First, Last & Full Names | RandKit',
+    seoTitle: 'Random Name Generator — First, Last & Full Names | RandomKit',
     metaDescription:
       'Generate realistic random first names, surnames, or full names for character writing, test data, and anonymized sample rosters.',
     h1: 'Random Name Generator',
     tagline: 'Generate realistic full names, first names, or surnames with style filters.',
     answerFirstSummary:
-      'RandKit’s Random Name Generator combines curated international first names and surnames to produce 1 to 50 realistic character or sample-data names on demand, with instant filtering by name format and style.',
+      'RandomKit’s Random Name Generator combines curated international first names and surnames to produce 1 to 50 realistic character or sample-data names on demand, with instant filtering by name format and style.',
     algorithmNote: 'Curated Multi-Origin Name Corpus · CSPRNG Selection',
     howToSteps: [
       'Review the instant list of generated names or switch between Full, First, or Last Name.',
@@ -450,13 +450,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'names',
     categoryLabel: 'Names & Places',
     kind: 'custom-data',
-    seoTitle: 'Random Female Name Generator — Girl & Women Names | RandKit',
+    seoTitle: 'Random Female Name Generator — Girl & Women Names | RandomKit',
     metaDescription:
       'Generate random female first names and full names from a diverse international corpus for characters, baby name ideas, and testing.',
     h1: 'Random Female Name Generator',
     tagline: 'Draw female first names or complete names from a diverse global pool.',
     answerFirstSummary:
-      'RandKit’s Female Name Generator samples contemporary and classic female names across multiple linguistic traditions immediately on load, helping writers, parents, and designers find natural names quickly.',
+      'RandomKit’s Female Name Generator samples contemporary and classic female names across multiple linguistic traditions immediately on load, helping writers, parents, and designers find natural names quickly.',
     algorithmNote: 'Curated Female Name Corpus · Unbiased Sampling',
     howToSteps: [
       'View the instant batch of female names generated on page load.',
@@ -479,13 +479,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'names',
     categoryLabel: 'Names & Places',
     kind: 'custom-data',
-    seoTitle: 'Random Male Name Generator — Boy & Men Names | RandKit',
+    seoTitle: 'Random Male Name Generator — Boy & Men Names | RandomKit',
     metaDescription:
       'Generate random male first names and full names instantly for story characters, RPGs, baby name inspiration, and QA testing.',
     h1: 'Random Male Name Generator',
     tagline: 'Sample male first names or full names immediately without repeats.',
     answerFirstSummary:
-      'RandKit’s Male Name Generator draws diverse, realistic male names immediately on page load using unbiased Web Crypto sampling, with one-click Rerun and copy export.',
+      'RandomKit’s Male Name Generator draws diverse, realistic male names immediately on page load using unbiased Web Crypto sampling, with one-click Rerun and copy export.',
     algorithmNote: 'Curated Male Name Corpus · Unbiased Sampling',
     howToSteps: [
       'Review the instant batch of male names displayed above the fold.',
@@ -508,13 +508,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'names',
     categoryLabel: 'Names & Places',
     kind: 'custom-data',
-    seoTitle: 'Random Last Name Generator — Global Surnames | RandKit',
+    seoTitle: 'Random Last Name Generator — Global Surnames | RandomKit',
     metaDescription:
       'Generate random surnames and family names from diverse global origins instantly for fiction writing, games, and sample data.',
     h1: 'Random Last Name Generator',
     tagline: 'Generate realistic international surnames and family names on demand.',
     answerFirstSummary:
-      'RandKit’s Last Name Generator samples global surnames across European, Asian, Latin American, and African traditions immediately on page load for realistic character naming and test datasets.',
+      'RandomKit’s Last Name Generator samples global surnames across European, Asian, Latin American, and African traditions immediately on page load for realistic character naming and test datasets.',
     algorithmNote: 'Global Surname Corpus · Unbiased Sampling',
     howToSteps: [
       'Inspect the randomized surname list generated immediately on load.',
@@ -536,12 +536,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Pet Names',
     category: 'names',
     categoryLabel: 'Names & Places',
-    seoTitle: 'Random Dog & Cat Name Generator — Playful Pet Names | RandKit',
+    seoTitle: 'Random Dog & Cat Name Generator — Playful Pet Names | RandomKit',
     metaDescription:
       'Discover charming random dog names, cat names, and pet nicknames categorized by vibe (playful, botanical, cozy, retro).',
     tagline: 'Playful, botanical, and classic pet names for dogs, cats, and companions.',
     answerFirstSummary:
-      'RandKit’s Pet Name Generator draws memorable dog and cat names such as Mochi, Juniper, Barnaby, and Pippin, tagged by style so new pet owners can shortlist favorites rapidly.',
+      'RandomKit’s Pet Name Generator draws memorable dog and cat names such as Mochi, Juniper, Barnaby, and Pippin, tagged by style so new pet owners can shortlist favorites rapidly.',
     useCases: ['New puppy or kitten naming', 'Shelter pet naming', 'Game companion names'],
     relatedSlugs: ['random-names', 'random-animals', 'female-names', 'male-names'],
   }),
@@ -552,13 +552,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'names',
     categoryLabel: 'Names & Places',
     kind: 'custom-data',
-    seoTitle: 'Random Country Generator by Continent with Capitals | RandKit',
+    seoTitle: 'Random Country Generator by Continent with Capitals | RandomKit',
     metaDescription:
       'Pick random countries filtered by continent along with each country’s capital city and ISO 3166-1 alpha-2 code for trivia and geography.',
     h1: 'Random Country & Capital Picker',
     tagline: 'Sample nations by continent with capital cities and ISO country codes.',
     answerFirstSummary:
-      'RandKit’s Random Country Picker samples countries globally or within a chosen continent (Africa, Americas, Asia, Europe, Oceania), displaying each nation’s official capital and ISO 3166-1 alpha-2 code.',
+      'RandomKit’s Random Country Picker samples countries globally or within a chosen continent (Africa, Americas, Asia, Europe, Oceania), displaying each nation’s official capital and ISO 3166-1 alpha-2 code.',
     algorithmNote: 'Continent-Filtered Geo Dataset · ISO 3166-1 Alpha-2',
     howToSteps: [
       'Select All Continents or narrow down to a single region.',
@@ -583,13 +583,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'numbers',
     categoryLabel: 'Numbers, Dice & Boggle',
     kind: 'number-game',
-    seoTitle: 'Random Number Generator — Unbiased Integer Range | RandKit',
+    seoTitle: 'Random Number Generator — Unbiased Integer Range | RandomKit',
     metaDescription:
       'Generate cryptographically random integers within any custom range with duplicate prevention, sorting, and live sum and average stats.',
     h1: 'Random Number Generator',
     tagline: 'Generate unbiased integers in any range with unique-draw and sorting controls.',
     answerFirstSummary:
-      'RandKit generates uniformly distributed integers across any custom inclusive range [min, max] using Web Crypto rejection sampling, eliminating modulo bias. Outputs include instant sum, mean, min, max, and optional unique-only draws.',
+      'RandomKit generates uniformly distributed integers across any custom inclusive range [min, max] using Web Crypto rejection sampling, eliminating modulo bias. Outputs include instant sum, mean, min, max, and optional unique-only draws.',
     algorithmNote: 'Web Crypto Rejection Sampling · Zero Modulo Bias',
     howToSteps: [
       'Set your minimum and maximum inclusive integer bounds.',
@@ -598,9 +598,9 @@ export const GENERATORS: GeneratorMeta[] = [
     ],
     faqs: [
       {
-        question: 'What is modulo bias and how does RandKit avoid it?',
+        question: 'What is modulo bias and how does RandomKit avoid it?',
         answer:
-          'Modulo bias slightly favors lower numbers when 2^32 is not divisible by your range span. RandKit discards out-of-bounds samples via rejection sampling so every integer has exact equal probability.',
+          'Modulo bias slightly favors lower numbers when 2^32 is not divisible by your range span. RandomKit discards out-of-bounds samples via rejection sampling so every integer has exact equal probability.',
       },
     ],
     useCases: ['Raffle ticket & lottery draws', 'Statistical sampling', 'Classroom math drills'],
@@ -613,13 +613,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'numbers',
     categoryLabel: 'Numbers, Dice & Boggle',
     kind: 'number-game',
-    seoTitle: 'Online Dice Roller — d4, d6, d8, d10, d12, d20, d100 | RandKit',
+    seoTitle: 'Online Dice Roller — d4, d6, d8, d10, d12, d20, d100 | RandomKit',
     metaDescription:
       'Roll virtual polyhedral dice (d4 to d100) with custom dice counts, flat modifiers, critical roll highlights, and session roll history.',
     h1: 'Dice Roller & Tabletop Simulator',
     tagline: 'Roll d4, d6, d8, d10, d12, d20, or d100 pools with modifiers and roll history.',
     answerFirstSummary:
-      'RandKit’s Dice Roller simulates fair polyhedral dice (d4, d6, d8, d10, d12, d20, d100, or custom sides) using unbiased CSPRNG integer sampling. Configure multi-dice pools like 3d6+2 and review your recent roll log.',
+      'RandomKit’s Dice Roller simulates fair polyhedral dice (d4, d6, d8, d10, d12, d20, d100, or custom sides) using unbiased CSPRNG integer sampling. Configure multi-dice pools like 3d6+2 and review your recent roll log.',
     algorithmNote: 'Rejection-Sampled Discrete Uniform Distribution',
     howToSteps: [
       'Choose a die preset (d4, d6, d8, d10, d12, d20, d100) or enter custom sides.',
@@ -638,19 +638,19 @@ export const GENERATORS: GeneratorMeta[] = [
   },
   {
     slug: 'boggle-board',
-    name: '5×5 Boggle Board Generator',
-    shortName: 'Boggle Board',
+    name: '5×5 letter grid',
+    shortName: 'Letter grid',
     category: 'numbers',
     categoryLabel: 'Numbers, Dice & Boggle',
     kind: 'number-game',
-    seoTitle: 'Online 5x5 Boggle Board Generator — Official Dice & Timer | RandKit',
+    seoTitle: '5×5 letter-grid generator with a timer and seed | RandomKit',
     metaDescription:
-      'Generate a fair 5x5 Big Boggle letter grid using authentic 25-die letter distributions, Qu tiles, built-in 3-minute countdown timer, and seed replay.',
-    h1: '5×5 Boggle Board Generator',
-    tagline: 'Authentic 25-die Big Boggle letter grid with built-in 3-minute timer and shareable board seed.',
+      'Roll a 5×5 letter grid from a balanced 25-die distribution, including Qu tiles, with a 3-minute timer and a seed that repeats the board.',
+    h1: '5×5 letter grid',
+    tagline: 'A 5×5 letter grid from a balanced die distribution, with a 3-minute timer and a shareable seed.',
     answerFirstSummary:
-      'RandKit’s Boggle Board Generator rolls 25 authentic 6-sided Big Boggle dice using Fisher-Yates shuffling and unbiased face sampling (including Qu tiles), paired with a 3-minute countdown timer and shareable ?seed= URL so friends can play the identical board remotely.',
-    algorithmNote: '25 Official Big Boggle Dice · Shareable Board Seed',
+      'This extra utility rolls 25 six-sided letter dice, including a Qu face, shuffles their order, and shows a 5×5 grid. A seed repeats the same board. It is not affiliated with any board-game publisher and it is not part of the public tool index.',
+    algorithmNote: '25 letter dice · Shareable board seed',
     howToSteps: [
       'Play immediately on the 5×5 board generated at load, or click New Board to roll all 25 dice.',
       'Use Start 3:00 Timer for timed solo or multiplayer rounds.',
@@ -658,9 +658,9 @@ export const GENERATORS: GeneratorMeta[] = [
     ],
     faqs: [
       {
-        question: 'Does this use real Boggle letter frequencies instead of uniform A–Z?',
+        question: 'Why is the grid not a uniform A–Z sample?',
         answer:
-          'Yes. Uniform A–Z grids produce unplayable boards with too many Zs and Xs. RandKit models the 25 official 6-sided Big Boggle dice (including Qu) for balanced vowel and consonant density.',
+          'The grid is not a uniform A–Z sample. It rolls a fixed set of 25 six-sided letter dice, including a Qu face, so vowels and consonants stay playable. That distribution is not a claim of affiliation with a board-game publisher.',
       },
     ],
     useCases: ['Remote word game nights', 'Classroom vocabulary sprints', 'Solo word-finding puzzles'],
@@ -673,13 +673,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'numbers',
     categoryLabel: 'Numbers, Dice & Boggle',
     kind: 'number-game',
-    seoTitle: 'Random Decision Maker & Fair Coin Flipper | RandKit',
+    seoTitle: 'Random Decision Maker & Fair Coin Flipper | RandomKit',
     metaDescription:
       'Break deadlocks instantly with a fair 50/50 coin flip, Yes/No oracle, or custom option picker backed by Web Crypto randomness.',
     h1: 'Decision Maker & Coin Flipper',
     tagline: 'Flip a fair 50/50 coin, draw Yes/No answers, or pick from custom options.',
     answerFirstSummary:
-      'RandKit’s Decision Maker resolves everyday deadlocks using unbiased 50/50 cryptographic coin flips, Yes/No draws, or custom multi-option picks with live session tally tracking.',
+      'RandomKit’s Decision Maker resolves everyday deadlocks using unbiased 50/50 cryptographic coin flips, Yes/No draws, or custom multi-option picks with live session tally tracking.',
     algorithmNote: '50/50 Uniform Bernoulli Trials · Custom Option Sampling',
     howToSteps: [
       'Choose Coin Flip, Yes / No Decision, or Custom Options mode.',
@@ -702,13 +702,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'numbers',
     categoryLabel: 'Numbers, Dice & Boggle',
     kind: 'number-game',
-    seoTitle: 'Random Date Generator — Custom Range & Weekdays | RandKit',
+    seoTitle: 'Random Date Generator — Custom Range & Weekdays | RandomKit',
     metaDescription:
       'Generate random calendar dates between any start and end date with weekday-only filtering and ISO-8601 formatting.',
     h1: 'Random Date Generator',
     tagline: 'Sample random dates inside any calendar window with weekday filtering.',
     answerFirstSummary:
-      'RandKit’s Random Date Generator produces uniformly distributed ISO-8601 dates (YYYY-MM-DD) between any two calendar bounds, with optional Monday–Friday weekday filtering for business-day scheduling and QA fixtures.',
+      'RandomKit’s Random Date Generator produces uniformly distributed ISO-8601 dates (YYYY-MM-DD) between any two calendar bounds, with optional Monday–Friday weekday filtering for business-day scheduling and QA fixtures.',
     algorithmNote: 'Uniform UTC Day Sampling · ISO-8601 Output',
     howToSteps: [
       'Set your Start Date and End Date boundaries.',
@@ -725,7 +725,7 @@ export const GENERATORS: GeneratorMeta[] = [
     relatedSlugs: ['random-numbers', 'random-addresses', 'random-emails'],
   },
 
-  // 5. DEV & QA MOCK DATA CLUSTER (High-RPM Utility + JSON/CSV Export)
+  // Extra utilities. Not part of the public index.
   {
     slug: 'password-generator',
     name: 'Password & Passphrase Generator',
@@ -733,13 +733,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'devdata',
     categoryLabel: 'Dev & QA Mock Data',
     kind: 'custom-data',
-    seoTitle: 'CSPRNG Password & Passphrase Generator with Entropy | RandKit',
+    seoTitle: 'CSPRNG Password & Passphrase Generator with Entropy | RandomKit',
     metaDescription:
-      'Create high-entropy random passwords and Diceware-style passphrases locally in your browser using Web Crypto, with live Shannon entropy bits.',
+      'Create passwords and passphrases in your browser with Web Crypto. Passphrases use an original short word list, and the secret is not uploaded.',
     h1: 'Password & Passphrase Generator',
     tagline: 'Generate high-entropy client-side passwords and memorable passphrases.',
     answerFirstSummary:
-      'RandKit generates passwords and multi-word passphrases 100% locally in your browser using window.crypto.getRandomValues—never transmitted to any server. Each result reports exact Shannon entropy in bits.',
+      'RandomKit generates passwords and multi-word passphrases 100% locally in your browser using window.crypto.getRandomValues—never transmitted to any server. Each result reports exact Shannon entropy in bits.',
     algorithmNote: '100% Client-Side Web Crypto CSPRNG · Shannon Entropy Metrics',
     howToSteps: [
       'Choose Password mode or Passphrase mode.',
@@ -762,13 +762,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'devdata',
     categoryLabel: 'Dev & QA Mock Data',
     kind: 'devdata',
-    seoTitle: 'Random US & Canadian Address Generator — QA JSON & CSV | RandKit',
+    seoTitle: 'Random US & Canadian Address Generator — QA JSON & CSV | RandomKit',
     metaDescription:
       'Generate synthetic US and Canadian street addresses, cities, states/provinces, and postal codes for form QA, staging databases, and UI mockups.',
     h1: 'Random US & Canadian Address Generator',
     tagline: 'Synthetic North American street addresses, postal codes, and JSON/CSV QA export.',
     answerFirstSummary:
-      'RandKit’s Random Address Generator produces synthetically constructed street addresses paired with real US and Canadian city/state/ZIP-prefix metadata for checkout form testing, staging seed data, and UI prototypes—ready to copy as JSON or CSV.',
+      'RandomKit’s Random Address Generator produces synthetically constructed street addresses paired with real US and Canadian city/state/ZIP-prefix metadata for checkout form testing, staging seed data, and UI prototypes—ready to copy as JSON or CSV.',
     algorithmNote: 'Synthetic Street Assembly · Valid City/Region/Postal Prefixes',
     howToSteps: [
       'Inspect the batch of synthetic US & Canadian addresses generated at load.',
@@ -791,13 +791,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'devdata',
     categoryLabel: 'Dev & QA Mock Data',
     kind: 'devdata',
-    seoTitle: 'Random Email Generator — RFC-2606 Safe Test Emails | RandKit',
+    seoTitle: 'Random Email Generator — RFC-2606 Safe Test Emails | RandomKit',
     metaDescription:
       'Generate synthetic test email addresses on RFC-2606 reserved domains (example.com, example.org) for form validation and QA scripts.',
     h1: 'Random Test Email Generator',
     tagline: 'Clean synthetic email addresses on safe example.com / QA domains with JSON export.',
     answerFirstSummary:
-      'RandKit’s Random Email Generator creates realistic synthetic email addresses using RFC-2606 reserved domains (example.com, example.org, example.net) so automated QA tests never accidentally email real user inboxes.',
+      'RandomKit’s Random Email Generator creates realistic synthetic email addresses using RFC-2606 reserved domains (example.com, example.org, example.net) so automated QA tests never accidentally email real user inboxes.',
     algorithmNote: 'RFC-2606 Safe Domains · Zero Real-Inbox Collision',
     howToSteps: [
       'Review the instant list of synthetic test email addresses.',
@@ -820,13 +820,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'devdata',
     categoryLabel: 'Dev & QA Mock Data',
     kind: 'devdata',
-    seoTitle: 'Random IPv4 & IPv6 Address Generator — Public & RFC 1918 | RandKit',
+    seoTitle: 'Random IPv4 & IPv6 Address Generator — Public & RFC 1918 | RandomKit',
     metaDescription:
       'Generate random IPv4 (public or RFC 1918 private) and IPv6 addresses instantly for firewall rules, regex testing, and network simulations.',
     h1: 'Random IP Address Generator',
     tagline: 'Generate public IPv4, RFC 1918 private subnets, or 128-bit IPv6 addresses.',
     answerFirstSummary:
-      'RandKit’s Random IP Address Generator outputs valid IPv4 (standard or RFC 1918 private 10.x / 172.16.x / 192.168.x ranges) and full 8-block IPv6 addresses using Web Crypto randomness, ready for regex unit tests, log mocking, and network labs.',
+      'RandomKit’s Random IP Address Generator outputs valid IPv4 (standard or RFC 1918 private 10.x / 172.16.x / 192.168.x ranges) and full 8-block IPv6 addresses using Web Crypto randomness, ready for regex unit tests, log mocking, and network labs.',
     algorithmNote: 'IPv4 & RFC 1918 Private Ranges · Full 128-bit IPv6 Hex',
     howToSteps: [
       'Select IPv4 Public, IPv4 Private (RFC 1918), or IPv6 mode.',
@@ -849,13 +849,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'devdata',
     categoryLabel: 'Dev & QA Mock Data',
     kind: 'devdata',
-    seoTitle: 'Random MAC-48 Address Generator — Colon & Hyphen Formats | RandKit',
+    seoTitle: 'Random MAC-48 Address Generator — Colon & Hyphen Formats | RandomKit',
     metaDescription:
       'Generate valid locally administered unicast MAC-48 hardware addresses in colon or hyphen format with uppercase/lowercase options.',
     h1: 'Random MAC Address Generator',
     tagline: 'Locally administered unicast MAC-48 hex addresses in colon or hyphen notation.',
     answerFirstSummary:
-      'RandKit generates IEEE 802 locally administered unicast MAC-48 addresses (setting the U/L bit and clearing the multicast bit on the first octet) so virtual machines, containers, and network test scripts avoid vendor OUI conflicts.',
+      'RandomKit generates IEEE 802 locally administered unicast MAC-48 addresses (setting the U/L bit and clearing the multicast bit on the first octet) so virtual machines, containers, and network test scripts avoid vendor OUI conflicts.',
     algorithmNote: 'IEEE 802 Locally Administered Unicast Bit Compliance',
     howToSteps: [
       'Choose Colon (:) or Hyphen (-) notation and Uppercase or Lowercase hex.',
@@ -878,13 +878,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'devdata',
     categoryLabel: 'Dev & QA Mock Data',
     kind: 'devdata',
-    seoTitle: 'Luhn-Valid Test Credit Card Numbers for QA Sandbox | RandKit',
+    seoTitle: 'Luhn-Valid Test Credit Card Numbers for QA Sandbox | RandomKit',
     metaDescription:
       'Generate mathematically valid Luhn-10 Visa, Mastercard, and American Express test numbers strictly for payment form validation and QA.',
     h1: 'Luhn-Valid Test Credit Card Generator',
     tagline: 'Synthetic Luhn-10 checksum-valid card formats strictly for developer form validation QA.',
     answerFirstSummary:
-      'RandKit generates synthetic Visa, Mastercard, and American Express format numbers that satisfy the Luhn (mod-10) checksum algorithm for testing client-side checkout validation. These numbers have zero bank backing, no funds, and are strictly for sandbox software QA.',
+      'RandomKit generates synthetic Visa, Mastercard, and American Express format numbers that satisfy the Luhn (mod-10) checksum algorithm for testing client-side checkout validation. These numbers have zero bank backing, no funds, and are strictly for sandbox software QA.',
     algorithmNote: 'Mod-10 Luhn Checksum · Synthetic Sandbox QA Only',
     howToSteps: [
       'Filter by All Networks, Visa, Mastercard, or American Express.',
@@ -907,13 +907,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'devdata',
     categoryLabel: 'Dev & QA Mock Data',
     kind: 'custom-data',
-    seoTitle: 'Random Color & WCAG Contrast Palette Generator | RandKit',
+    seoTitle: 'Random Color & WCAG Contrast Palette Generator | RandomKit',
     metaDescription:
       'Generate random or harmonious hex, RGB, and HSL color palettes with instant WCAG contrast ratios against black and white text.',
     h1: 'Random Color & WCAG Palette Generator',
     tagline: 'Create random, analogous, complementary, or monochrome palettes with contrast scores.',
     answerFirstSummary:
-      'RandKit’s Color Palette Generator creates random or color-theory palettes (analogous, complementary, monochromatic) complete with HEX, RGB, and HSL values plus live WCAG 2.1 contrast ratios against white and black text.',
+      'RandomKit’s Color Palette Generator creates random or color-theory palettes (analogous, complementary, monochromatic) complete with HEX, RGB, and HSL values plus live WCAG 2.1 contrast ratios against white and black text.',
     algorithmNote: 'HSL Harmony Synthesis · Live WCAG 2.1 Luminance Contrast',
     howToSteps: [
       'Choose a harmony rule: Analogous, Complementary, Monochromatic, or Pure Random.',
@@ -937,12 +937,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Random Things',
     category: 'choices',
     categoryLabel: 'Things, Meals & Ideas',
-    seoTitle: 'Random Things & Everyday Objects Generator | RandKit',
+    seoTitle: 'Random Things & Everyday Objects Generator | RandomKit',
     metaDescription:
       'Generate a random list of everyday objects and tangible things instantly for scavenger hunts, drawing prompts, and party games.',
     tagline: 'Everyday tangible objects with category tags for scavenger hunts, sketching, and games.',
     answerFirstSummary:
-      'RandKit’s Random Things Generator immediately produces a batch of concrete everyday objects—such as brass compass, ceramic coffee mug, or folding pocket umbrella—tagged by domain for scavenger hunts, drawing prompts, and improv props.',
+      'RandomKit’s Random Things Generator immediately produces a batch of concrete everyday objects—such as brass compass, ceramic coffee mug, or folding pocket umbrella—tagged by domain for scavenger hunts, drawing prompts, and improv props.',
     useCases: ['Photo scavenger hunts', 'Still-life drawing practice', 'Improv prop prompts'],
     relatedSlugs: ['random-animals', 'pictionary-words', 'random-nouns', 'random-dinner'],
   }),
@@ -952,12 +952,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Animals',
     category: 'choices',
     categoryLabel: 'Things, Meals & Ideas',
-    seoTitle: 'Random Animal Generator — Species, Class & Habitat | RandKit',
+    seoTitle: 'Random Animal Generator — Species, Class & Habitat | RandomKit',
     metaDescription:
       'Generate random animal species complete with taxonomic class and natural habitat for classroom science, trivia, and drawing inspiration.',
     tagline: 'Wildlife species paired with animal class and natural habitat.',
     answerFirstSummary:
-      'RandKit’s Random Animal Generator samples wildlife species across mammals, birds, reptiles, amphibians, fish, and cephalopods, pairing every animal with its taxonomic class and natural habitat.',
+      'RandomKit’s Random Animal Generator samples wildlife species across mammals, birds, reptiles, amphibians, fish, and cephalopods, pairing every animal with its taxonomic class and natural habitat.',
     useCases: ['Classroom habitat projects', 'Wildlife sketching prompts', 'Trivia & guessing games'],
     relatedSlugs: ['pet-names', 'random-things', 'pictionary-words', 'random-countries'],
   }),
@@ -967,12 +967,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Dinner Ideas',
     category: 'choices',
     categoryLabel: 'Things, Meals & Ideas',
-    seoTitle: 'Random Dinner Idea Generator — Weeknight Meal Picker | RandKit',
+    seoTitle: 'Random Dinner Idea Generator — Weeknight Meal Picker | RandomKit',
     metaDescription:
       'Solve what to cook tonight with instant random dinner ideas spanning global weeknight meals, bowls, pastas, and sheet-pan recipes.',
     tagline: 'Break decision fatigue with balanced weeknight dinner ideas drawn at random.',
     answerFirstSummary:
-      'RandKit’s Random Dinner Ideas Generator draws balanced weeknight meals across global cuisines—including sheet-pan dishes, curries, tacos, and noodle bowls—so households decide dinner in seconds.',
+      'RandomKit’s Random Dinner Ideas Generator draws balanced weeknight meals across global cuisines—including sheet-pan dishes, curries, tacos, and noodle bowls—so households decide dinner in seconds.',
     useCases: ['Weeknight meal planning', 'Solving household dinner debates', 'Grocery list kickoff'],
     relatedSlugs: ['vegetables-herbs', 'decision-maker', 'icebreaker-questions', 'list-randomizer'],
   }),
@@ -982,12 +982,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Icebreakers',
     category: 'choices',
     categoryLabel: 'Things, Meals & Ideas',
-    seoTitle: 'Random Icebreaker Questions for Teams & Classrooms | RandKit',
+    seoTitle: 'Random Icebreaker Questions for Teams & Classrooms | RandomKit',
     metaDescription:
       'Draw thoughtful, non-cringe random icebreaker questions for remote team standups, workshops, classrooms, and first dates.',
     tagline: 'Thoughtful conversation starters for remote standups, workshops, and classrooms.',
     answerFirstSummary:
-      'RandKit’s Icebreaker Questions Generator samples engaging, low-friction prompts tailored for work teams, classrooms, and social gatherings—avoiding awkward clichés while sparking genuine conversation.',
+      'RandomKit’s Icebreaker Questions Generator samples engaging, low-friction prompts tailored for work teams, classrooms, and social gatherings—avoiding awkward clichés while sparking genuine conversation.',
     useCases: ['Remote team standup warmups', 'Classroom community building', 'Workshop introductions'],
     relatedSlugs: ['corporate-cliches', 'random-acts-of-kindness', 'team-generator', 'charades-words'],
   }),
@@ -997,12 +997,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Kind Acts',
     category: 'choices',
     categoryLabel: 'Things, Meals & Ideas',
-    seoTitle: 'Random Acts of Kindness Idea Generator | RandKit',
+    seoTitle: 'Random Acts of Kindness Idea Generator | RandomKit',
     metaDescription:
       'Generate practical, meaningful random acts of kindness ideas for schools, community challenges, and everyday encouragement.',
     tagline: 'Practical, low-friction ways to make someone’s day better.',
     answerFirstSummary:
-      'RandKit’s Random Acts of Kindness Generator delivers concrete, realistic gestures anyone can complete in minutes—ideal for school kindness challenges, team culture weeks, and daily habits.',
+      'RandomKit’s Random Acts of Kindness Generator delivers concrete, realistic gestures anyone can complete in minutes—ideal for school kindness challenges, team culture weeks, and daily habits.',
     useCases: ['School kindness weeks', 'Community service prompts', 'Daily gratitude habits'],
     relatedSlugs: ['icebreaker-questions', 'random-dinner', 'random-choices'],
   }),
@@ -1012,12 +1012,12 @@ export const GENERATORS: GeneratorMeta[] = [
     shortName: 'Vegetables & Herbs',
     category: 'choices',
     categoryLabel: 'Things, Meals & Ideas',
-    seoTitle: 'Random Vegetable & Culinary Herb Generator | RandKit',
+    seoTitle: 'Random Vegetable & Culinary Herb Generator | RandomKit',
     metaDescription:
       'Pick random vegetables and fresh culinary herbs for cooking challenges, farmers market shopping, and recipe improvisation.',
     tagline: 'Fresh produce and aromatic herbs for cooking challenges and meal variety.',
     answerFirstSummary:
-      'RandKit’s Vegetables & Herbs Generator draws fresh seasonal produce and culinary herbs like broccolini, fennel bulb, and Thai basil to inspire recipe challenges and grocery variety.',
+      'RandomKit’s Vegetables & Herbs Generator draws fresh seasonal produce and culinary herbs like broccolini, fennel bulb, and Thai basil to inspire recipe challenges and grocery variety.',
     useCases: ['Mystery-basket cooking challenges', 'Farmers market inspiration', 'Menu planning'],
     relatedSlugs: ['random-dinner', 'random-things', 'random-choices'],
   }),
@@ -1028,13 +1028,13 @@ export const GENERATORS: GeneratorMeta[] = [
     category: 'choices',
     categoryLabel: 'Things, Meals & Ideas',
     kind: 'custom-data',
-    seoTitle: 'Random Curated Topic Decks — Meals, Prompts & Kindness | RandKit',
+    seoTitle: 'Random Curated Topic Decks — Meals, Prompts & Kindness | RandomKit',
     metaDescription:
       'Switch between curated random decks for dinner ideas, icebreakers, writing prompts, acts of kindness, and herbs or open any deck in the Custom Shuffler.',
     h1: 'Curated Topic Decks & Prompt Hub',
     tagline: 'Draw from multi-topic curated decks or send any deck straight to the Custom List Randomizer.',
     answerFirstSummary:
-      'RandKit bundles high-signal curated decks—including Dinner Ideas, Team Icebreakers, Acts of Kindness, Creative Writing Prompts, and Culinary Herbs—with one-click transfer into the Custom List Randomizer.',
+      'RandomKit bundles high-signal curated decks—including Dinner Ideas, Team Icebreakers, Acts of Kindness, Creative Writing Prompts, and Culinary Herbs—with one-click transfer into the Custom List Randomizer.',
     algorithmNote: 'Curated Editorial Decks · Unbiased Draw Without Replacement',
     howToSteps: [
       'Choose any curated topic deck from the selector.',
@@ -1055,227 +1055,3 @@ export const GENERATORS: GeneratorMeta[] = [
 export const GENERATOR_MAP: Record<string, GeneratorMeta> = Object.fromEntries(
   GENERATORS.map((g) => [g.slug, g]),
 );
-
-export interface RouteSeoData {
-  title: string;
-  description: string;
-  canonicalPath: string;
-  ogType: 'website' | 'article';
-  jsonLd: Record<string, unknown>;
-}
-
-export function getSeoForRoute(pathname: string, origin = 'https://randkit.app'): RouteSeoData {
-  const cleanPath = pathname.split('?')[0].replace(/\/+$/, '') || '/';
-
-  if (cleanPath === '/seo-geo') {
-    const canonicalPath = '/seo-geo';
-    return {
-      title: 'Business Model, SEO & GEO Architecture | RandKit',
-      description:
-        'How RandomLists-style programmatic utility sites generate sustainable traffic & revenue—and how RandKit upgrades the architecture with Schema.org JSON-LD, CLS=0 speed, and GEO.',
-      canonicalPath,
-      ogType: 'article',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'TechArticle',
-            '@id': `${origin}${canonicalPath}#article`,
-            headline: 'Programmatic Utility SEO, Monetization Economics & GEO Architecture',
-            description:
-              'Deep breakdown of long-tail utility landing pages, instant-run engagement loops, Schema.org JSON-LD graphs, and /llms.txt discovery.',
-            author: { '@type': 'Organization', name: 'RandKit' },
-            mainEntityOfPage: `${origin}${canonicalPath}`,
-          },
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-              { '@type': 'ListItem', position: 2, name: 'SEO, GEO & Economics', item: `${origin}${canonicalPath}` },
-            ],
-          },
-        ],
-      },
-    };
-  }
-
-  const genMatch = cleanPath.match(/^\/generators\/([a-z0-9-]+)$/);
-  if (genMatch) {
-    const gen = GENERATOR_MAP[genMatch[1]];
-    if (gen) {
-      const canonicalPath = `/generators/${gen.slug}`;
-      const pageUrl = `${origin}${canonicalPath}`;
-      return {
-        title: gen.seoTitle,
-        description: gen.metaDescription,
-        canonicalPath,
-        ogType: 'website',
-        jsonLd: {
-          '@context': 'https://schema.org',
-          '@graph': [
-            {
-              '@type': 'WebApplication',
-              '@id': `${pageUrl}#app`,
-              name: gen.name,
-              url: pageUrl,
-              applicationCategory: 'UtilitiesApplication',
-              operatingSystem: 'All',
-              description: gen.answerFirstSummary,
-              offers: {
-                '@type': 'Offer',
-                price: '0',
-                priceCurrency: 'USD',
-              },
-            },
-            {
-              '@type': 'BreadcrumbList',
-              itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-                { '@type': 'ListItem', position: 2, name: gen.categoryLabel, item: `${origin}/?category=${gen.category}` },
-                { '@type': 'ListItem', position: 3, name: gen.shortName, item: pageUrl },
-              ],
-            },
-            {
-              '@type': 'HowTo',
-              name: `How to use the ${gen.name}`,
-              description: gen.tagline,
-              step: gen.howToSteps.map((text, idx) => ({
-                '@type': 'HowToStep',
-                position: idx + 1,
-                text,
-              })),
-            },
-            {
-              '@type': 'FAQPage',
-              mainEntity: gen.faqs.map((faq) => ({
-                '@type': 'Question',
-                name: faq.question,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: faq.answer,
-                },
-              })),
-            },
-          ],
-        },
-      };
-    }
-  }
-
-  return {
-    title: 'RandKit — 40 Instant Random Generators & List Utilities',
-    description:
-      'Instant random words, Pictionary, Boggle, Secret Santa, teams, names, IP/QA test data, and custom list shufflers engineered for Google SEO and GEO.',
-    canonicalPath: '/',
-    ogType: 'website',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'WebSite',
-          '@id': `${origin}/#website`,
-          name: 'RandKit',
-          url: `${origin}/`,
-          description:
-            'Suite of 40 instant random list generators, team splitters, word/game tools, and QA test data utilities engineered for Google SEO and Generative Engine Optimization.',
-          potentialAction: {
-            '@type': 'SearchAction',
-            target: `${origin}/?q={search_term_string}`,
-            'query-input': 'required name=search_term_string',
-          },
-        },
-        {
-          '@type': 'WebApplication',
-          '@id': `${origin}/#app`,
-          name: 'RandKit Randomizer Suite',
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'All',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        },
-        {
-          '@type': 'ItemList',
-          name: 'RandKit 40 Random Generators Directory',
-          numberOfItems: GENERATORS.length,
-          itemListElement: GENERATORS.map((g, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            name: g.name,
-            url: `${origin}/generators/${g.slug}`,
-          })),
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'How is RandKit better for Google SEO and GEO than RandomLists.com?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'RandKit keeps RandomLists.com’s instant above-the-fold results, contextual sibling navigation, and long-tail URL architecture while eliminating layout-shifting ads, adding Web Crypto CSPRNG fairness, CSV/JSON exports, and publishing Schema.org JSON-LD and /llms.txt on all 40 tool routes.',
-              },
-            },
-            {
-              '@type': 'Question',
-              name: 'Do RandKit generators run privately in the browser?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Yes. All shuffling, Secret Santa derangements, password generation, and mock QA data generation run strictly client-side via Web Crypto.',
-              },
-            },
-          ],
-        },
-      ],
-    },
-  };
-}
-
-export function buildSitemapXml(origin: string): string {
-  const today = new Date().toISOString().slice(0, 10);
-  const urls = [
-    { loc: `${origin}/`, priority: '1.0', changefreq: 'weekly' },
-    { loc: `${origin}/seo-geo`, priority: '0.8', changefreq: 'monthly' },
-    ...GENERATORS.map((g) => ({
-      loc: `${origin}/generators/${g.slug}`,
-      priority: '0.9',
-      changefreq: 'monthly',
-    })),
-  ];
-
-  const entries = urls
-    .map(
-      (u) => `  <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`,
-    )
-    .join('\n');
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${entries}
-</urlset>`;
-}
-
-export function buildLlmsTxt(origin: string): string {
-  const generatorLines = GENERATORS.map(
-    (g) => `- [${g.name}](${origin}/generators/${g.slug}): ${g.answerFirstSummary}`,
-  ).join('\n');
-
-  return `# RandKit
-
-> RandKit is an ad-free, instant-run suite of 40 cryptographically fair random list generators, word/game tools, Secret Santa & team splitters, and QA mock data utilities built with Web Crypto CSPRNG and Fisher-Yates shuffling.
-
-## Key Capabilities & Technical Guarantees
-- **Randomness Standard**: Uses \`crypto.getRandomValues\` with rejection sampling (zero modulo bias) for live draws, and Mulberry32 + FNV-1a hashing when a deterministic verification seed (\`?seed=...\`) is supplied.
-- **Privacy**: 100% client-side execution; user lists, rosters, and passwords never leave the browser.
-- **Structured Data**: Every route serves server-injected Schema.org JSON-LD (\`WebApplication\`, \`BreadcrumbList\`, \`HowTo\`, \`FAQPage\`).
-
-## All 40 Generators
-${generatorLines}
-
-## Architecture & Economics
-- [Business Model, SEO & GEO Architecture](${origin}/seo-geo): Live inspection of Schema.org JSON-LD, programmatic long-tail structure, and crawler endpoints.
-`;
-}

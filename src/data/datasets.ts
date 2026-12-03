@@ -1,3 +1,13 @@
+/**
+ * Editorial lists for RandomKit.
+ * The passphrase list is an original word list written for this site.
+ * Name, place, and word samples used by unlisted utilities are short original
+ * lists, not a copy of another generator site. Country rows use the public
+ * ISO 3166-1 alpha-2 code and a commonly published capital. That sample is
+ * not a complete world list, and street addresses assembled elsewhere are
+ * synthetic fixtures rather than real residences.
+ */
+
 export const FIRST_NAMES_FEMALE = [
   'Aaliyah', 'Ada', 'Amara', 'Amelia', 'Ananya', 'Aria', 'Astrid', 'Camila',
   'Charlotte', 'Chloe', 'Clara', 'Elena', 'Elif', 'Eleanor', 'Emilia', 'Evelyn',
@@ -348,6 +358,7 @@ export const US_CA_CITIES = [
   { city: 'Calgary', region: 'AB', postalPrefix: 'T2P ', country: 'Canada' },
 ];
 
+/** Original short English words written for RandomKit passphrases. Not the EFF Diceware wordlist. */
 export const PASSPHRASE_WORDS = [
   'acorn', 'anchor', 'apricot', 'arch', 'arrow', 'aspen', 'atlas', 'autumn',
   'badge', 'bamboo', 'banner', 'barley', 'basin', 'beacon', 'beetle', 'bellow',

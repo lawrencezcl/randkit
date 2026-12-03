@@ -2,21 +2,26 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSitemapXml, buildLlmsTxt } from './src/data/seoCatalog.ts';
-import { buildRobotsTxt, injectSeoIntoHtml } from './src/utils/seoHtml.ts';
+import { canonicalRedirectTarget } from './src/data/publicPages.ts';
+import {
+  buildLlmsTxt,
+  buildRobotsTxt,
+  buildSitemapXml,
+  renderHtmlDocument,
+  resolvePublicOrigin,
+} from './src/utils/documentResponse.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const isProd = process.env.NODE_ENV === 'production';
 const PORT = Number(process.env.PORT || 3000);
 
-function getOrigin(req: express.Request): string {
-  if (process.env.APP_URL && process.env.APP_URL.startsWith('http')) {
-    return process.env.APP_URL.replace(/\/+$/, '');
-  }
+function getRequestOrigin(req: express.Request): string {
   const proto = req.headers['x-forwarded-proto'] || req.protocol || 'http';
   const host = req.headers['x-forwarded-host'] || req.get('host') || `localhost:${PORT}`;
-  return `${proto}://${host}`;
+  const forwarded = Array.isArray(proto) ? proto[0] : proto;
+  const hostValue = Array.isArray(host) ? host[0] : host;
+  return resolvePublicOrigin(`${forwarded}://${hostValue}`, process.env.PUBLIC_ORIGIN || process.env.APP_URL);
 }
 
 async function createServer() {
@@ -28,18 +33,22 @@ async function createServer() {
   });
 
   app.get('/robots.txt', (req, res) => {
-    const origin = getOrigin(req);
-    res.type('text/plain; charset=utf-8').send(buildRobotsTxt(origin));
+    res.type('text/plain; charset=utf-8').send(buildRobotsTxt(getRequestOrigin(req)));
   });
 
   app.get('/sitemap.xml', (req, res) => {
-    const origin = getOrigin(req);
-    res.type('application/xml; charset=utf-8').send(buildSitemapXml(origin));
+    res.type('application/xml; charset=utf-8').send(buildSitemapXml(getRequestOrigin(req)));
   });
 
   app.get('/llms.txt', (req, res) => {
-    const origin = getOrigin(req);
-    res.type('text/markdown; charset=utf-8').send(buildLlmsTxt(origin));
+    res.type('text/markdown; charset=utf-8').send(buildLlmsTxt(getRequestOrigin(req)));
+  });
+
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    const target = canonicalRedirectTarget(req.originalUrl);
+    if (!target) return next();
+    res.redirect(301, target);
   });
 
   let vite: import('vite').ViteDevServer | undefined;
@@ -62,7 +71,7 @@ async function createServer() {
     }
 
     try {
-      const origin = getOrigin(req);
+      const origin = getRequestOrigin(req);
       let template: string;
 
       if (!isProd && vite) {
@@ -72,8 +81,14 @@ async function createServer() {
         template = fs.readFileSync(path.resolve(__dirname, 'dist/index.html'), 'utf-8');
       }
 
-      const html = injectSeoIntoHtml(template, req.originalUrl, origin);
-      res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(html);
+      const rendered = renderHtmlDocument(template, req.originalUrl, origin);
+      if (!rendered.indexable) {
+        res.set('X-Robots-Tag', 'noindex, follow');
+      }
+      res
+        .status(rendered.status)
+        .set({ 'Content-Type': 'text/html; charset=utf-8' })
+        .end(rendered.html);
     } catch (err) {
       if (!isProd && vite) {
         vite.ssrFixStacktrace(err as Error);
@@ -83,7 +98,7 @@ async function createServer() {
   });
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`RandKit server listening on http://localhost:${PORT}`);
+    console.log(`RandomKit server listening on http://localhost:${PORT}`);
   });
 }
 

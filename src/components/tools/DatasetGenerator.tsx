@@ -69,7 +69,7 @@ export function DatasetGenerator({ slug, onNavigate }: DatasetGeneratorProps) {
       ['Index', 'Item', 'Detail'],
       draw.items.map((item, idx) => [String(idx + 1), item.label, item.meta ?? '']),
     );
-    downloadTextFile(`randkit-${slug}.csv`, csv, 'text/csv;charset=utf-8');
+    downloadTextFile(`randomkit-${slug}.csv`, csv, 'text/csv;charset=utf-8');
   };
 
   const isLongCopy = ['random-dinner', 'icebreaker-questions', 'random-acts-of-kindness'].includes(slug);

@@ -155,25 +155,25 @@ export function DevMockDataTools({ slug }: DevMockDataToolsProps) {
   const handleDownloadCsv = () => {
     if (slug === 'random-ip-addresses') {
       downloadTextFile(
-        'randkit-ip-addresses.csv',
+        'randomkit-ip-addresses.csv',
         toCsv(['Index', 'IP Address', 'Version'], ips.map((ip, i) => [String(i + 1), ip, ipVersion.toUpperCase()])),
         'text/csv;charset=utf-8',
       );
     } else if (slug === 'random-mac-addresses') {
       downloadTextFile(
-        'randkit-mac-addresses.csv',
+        'randomkit-mac-addresses.csv',
         toCsv(['Index', 'MAC Address'], macs.map((m, i) => [String(i + 1), m])),
         'text/csv;charset=utf-8',
       );
     } else if (slug === 'random-emails') {
       downloadTextFile(
-        'randkit-test-emails.csv',
+        'randomkit-test-emails.csv',
         toCsv(['Index', 'Email'], emails.map((e, i) => [String(i + 1), e])),
         'text/csv;charset=utf-8',
       );
     } else if (slug === 'random-addresses') {
       downloadTextFile(
-        'randkit-synthetic-addresses.csv',
+        'randomkit-synthetic-addresses.csv',
         toCsv(
           ['Street', 'City', 'Region', 'Postal Code', 'Country'],
           addresses.map((a) => [a.street, a.city, a.region, a.postalCode, a.country]),
@@ -182,7 +182,7 @@ export function DevMockDataTools({ slug }: DevMockDataToolsProps) {
       );
     } else {
       downloadTextFile(
-        'randkit-luhn-test-cards.csv',
+        'randomkit-luhn-test-cards.csv',
         toCsv(
           ['Network', 'Luhn Test Number', 'Expiry', 'CVV'],
           cards.map((c) => [c.network, c.number, c.expiry, c.cvv]),
